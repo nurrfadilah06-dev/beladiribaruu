@@ -107,6 +107,9 @@
   const HARI_OPTIONS = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
 
   /* ---------------- Definisi koleksi ---------------- */
+  // Koleksi baru (blog, dojang, sambutan, struktur, legailitas) memakai
+  // variabel global yang dideklarasikan di public/script.js agar pratinjau
+  // halaman ikut terbarui saat data disimpan dari panel admin.
   const COLLECTIONS = {
     cabang: {
       label: "Cabang Bela Diri",
@@ -279,20 +282,21 @@
       ],
     },
     galeri: {
-      label: "Galeri Foto",
-      singular: "Foto",
-      desc: "Foto kejuaraan, medali, dan kegiatan klub di halaman Prestasi.",
+      label: "Galeri Foto & Video",
+      singular: "Media",
+      desc: "Foto dan video kejuaraan, medali, dan kegiatan klub.",
       get: () => galeriList,
       set: (v) => { galeriList = v; },
       titleKey: "judul",
       title: (g) => g.judul,
       meta: (g) => (g.keterangan || "").slice(0, 60),
-      blank: () => ({ judul: "Foto Baru", keterangan: "", foto: "", jenis: "Prestasi" }),
+      blank: () => ({ judul: "Media Baru", keterangan: "", foto: "", video: "", jenis: "Prestasi" }),
       fields: [
-        { key: "judul", label: "Judul Foto", type: "text", wide: true },
+        { key: "judul", label: "Judul", type: "text", wide: true },
         { key: "jenis", label: "Kategori", type: "select", options: ["Prestasi", "Pelatihan"] },
         { key: "keterangan", label: "Keterangan", type: "textarea", rows: 2, wide: true },
         { key: "foto", label: "Foto", type: "image", wide: true, hint: "PNG/JPG/WebP/GIF, maks 3 MB." },
+        { key: "video", label: "Link Video (YouTube/Vimeo)", type: "text", wide: true, hint: "Opsional. Jika diisi, video tampil menggantikan foto." },
       ],
     },
     pengumuman: {
@@ -310,6 +314,85 @@
         { key: "tanggal", label: "Tanggal", type: "text", placeholder: "YYYY-MM-DD" },
         { key: "kategori", label: "Kategori", type: "text" },
         { key: "isi", label: "Isi Pengumuman", type: "textarea", rows: 3, wide: true },
+      ],
+    },
+    blog: {
+      label: "Blog",
+      singular: "Blog",
+      desc: "Artikel blog yang tampil di halaman Blog.",
+      get: () => blogList,
+      set: (v) => { blogList = v; },
+      titleKey: "judul",
+      title: (b) => b.judul,
+      meta: (b) => b.tanggal || "",
+      blank: () => ({ id: "blog-baru", judul: "Judul Baru", isi: "", tanggal: "2027-01-01" }),
+      fields: [
+        { key: "id", label: "ID", type: "text" },
+        { key: "judul", label: "Judul", type: "text" },
+        { key: "isi", label: "Isi", type: "textarea", rows: 4, wide: true },
+        { key: "tanggal", label: "Tanggal", type: "text", placeholder: "YYYY-MM-DD" },
+      ],
+    },
+    dojang: {
+      label: "Dojang",
+      singular: "Dojang",
+      desc: "Daftar lokasi dojang dengan alamat.",
+      get: () => dojangList,
+      set: (v) => { dojangList = v; },
+      titleKey: "nama",
+      title: (d) => d.nama,
+      meta: (d) => d.alamat || "",
+      blank: () => ({ id: "dojang-baru", nama: "Dojang Baru", alamat: "", keterangan: "" }),
+      fields: [
+        { key: "id", label: "ID", type: "text" },
+        { key: "nama", label: "Nama", type: "text" },
+        { key: "alamat", label: "Alamat", type: "text" },
+        { key: "keterangan", label: "Keterangan", type: "textarea", wide: true },
+      ],
+    },
+    sambutan: {
+      label: "Sambutan",
+      singular: "Sambutan",
+      desc: "Isi halaman Sambutan.",
+      get: () => sambutanList,
+      set: (v) => { sambutanList = v; },
+      titleKey: "judul",
+      title: (s) => s.judul,
+      meta: (s) => "",
+      blank: () => ({ id: "sambutan-baru", judul: "Judul Baru", isi: "" }),
+      fields: [
+        { key: "judul", label: "Judul", type: "text" },
+        { key: "isi", label: "Isi", type: "textarea", wide: true },
+      ],
+    },
+    struktur: {
+      label: "Struktur Organisasi",
+      singular: "Struktur",
+      desc: "Isi halaman Struktur Organisasi.",
+      get: () => strukturList,
+      set: (v) => { strukturList = v; },
+      titleKey: "judul",
+      title: (s) => s.judul,
+      meta: (s) => "",
+      blank: () => ({ id: "struktur-baru", judul: "Judul Baru", isi: "" }),
+      fields: [
+        { key: "judul", label: "Judul", type: "text" },
+        { key: "isi", label: "Isi", type: "textarea", wide: true },
+      ],
+    },
+    legailitas: {
+      label: "Legailitas",
+      singular: "Legailitas",
+      desc: "Isi halaman Legailitas.",
+      get: () => legailitasList,
+      set: (v) => { legailitasList = v; },
+      titleKey: "judul",
+      title: (s) => s.judul,
+      meta: (s) => "",
+      blank: () => ({ id: "legailitas-baru", judul: "Judul Baru", isi: "" }),
+      fields: [
+        { key: "judul", label: "Judul", type: "text" },
+        { key: "isi", label: "Isi", type: "textarea", wide: true },
       ],
     },
     konsultasi: {
@@ -423,6 +506,8 @@
     renderTestimoni();
     renderAgenda();
     renderFaq();
+    ["renderSambutan", "renderStruktur", "renderLegailitas", "renderBlog", "renderDojang", "renderKontak"]
+      .forEach((fn) => { if (typeof window[fn] === "function") window[fn](); });
     rebuildProgramSelect();
     if (!cabangList.some((c) => c.id === pickedInput.value)) {
       pickedInput.value = "";
@@ -653,6 +738,11 @@
     { id: "prestasi", label: "Prestasi Klub", icon: "i-award", group: "Konten", roles: CONTENT_ROLES, render: () => renderCollection("prestasi") },
     { id: "galeri", label: "Galeri Foto", icon: "i-award", group: "Konten", roles: CONTENT_ROLES, render: () => renderCollection("galeri") },
     { id: "pengumuman", label: "Pengumuman", icon: "i-calendar", group: "Konten", roles: CONTENT_ROLES, render: () => renderCollection("pengumuman") },
+    { id: "blog", label: "Blog", icon: "i-star", group: "Konten", roles: CONTENT_ROLES, render: () => renderCollection("blog") },
+    { id: "dojang", label: "Dojang", icon: "i-pin", group: "Konten", roles: CONTENT_ROLES, render: () => renderCollection("dojang") },
+    { id: "sambutan", label: "Sambutan", icon: "i-bolt", group: "Konten", roles: CONTENT_ROLES, render: () => renderCollection("sambutan") },
+    { id: "struktur", label: "Struktur Organisasi", icon: "i-users", group: "Konten", roles: CONTENT_ROLES, render: () => renderCollection("struktur") },
+    { id: "legailitas", label: "Legailitas", icon: "i-check", group: "Konten", roles: CONTENT_ROLES, render: () => renderCollection("legailitas") },
     { id: "konsultasi", label: "Pesan Konsultasi", icon: "i-chat", group: "Operasional", roles: ["superadmin", "staff"], render: () => renderCollection("konsultasi") },
     { id: "anggota", label: "Akun Anggota", icon: "i-users", group: "Anggota", roles: ["superadmin", "staff"], render: renderAnggotaSection },
     { id: "materi", label: "Materi Anggota", icon: "i-star", group: "Anggota", roles: CONTENT_ROLES, render: () => renderCollection("materi") },
@@ -730,6 +820,11 @@
       { id: "jadwal", label: "Atur Jadwal" },
       { id: "pendaftar", label: "Lihat Pendaftar" },
       { id: "cabang", label: "Kelola Cabang" },
+      { id: "blog", label: "Kelola Blog" },
+      { id: "dojang", label: "Kelola Dojang" },
+      { id: "sambutan", label: "Kelola Sambutan" },
+      { id: "struktur", label: "Kelola Struktur Organisasi" },
+      { id: "legailitas", label: "Kelola Legailitas" },
       { id: "data", label: "Backup Data" },
     ].filter((q) => { const s = SECTIONS.find((x) => x.id === q.id); return s && canAccess(s); });
 
@@ -819,6 +914,7 @@
             ${renderField({ key: "cabangId", label: "Cabang", type: "select", options: () => cabangList.map(c => ({ value: c.id, label: c.nama })) }, {})}
             ${renderField({ key: "username", label: "Username", type: "text" }, {})}
             ${renderField({ key: "password", label: "Password", type: "password", hint: "Minimal 8 karakter." }, {})}
+            ${renderField({ key: "sabuk", label: "Sabuk", type: "text", hint: "Contoh: Putih, Kuning, Hitam Dan 1." }, {})}
           </div>
           <div class="adm-form-actions"><button type="submit" class="btn btn-primary btn-sm">Buat Akun Anggota</button></div>
         </form>
@@ -827,7 +923,8 @@
           ${list.length ? list.map(m => `
             <div class="adm-row">
               <div class="adm-row-idx">${esc((m.nama || "?").slice(0, 2).toUpperCase())}</div>
-              <div class="adm-row-main"><strong>${esc(m.nama)} <span class="adm-badge">${esc(m.username)}</span></strong><small>${esc((cabangList.find(c => c.id === m.cabangId) || {}).nama || m.cabangId)} · ${esc(m.email || "-")}</small></div>
+              <div class="adm-row-main"><strong>${esc(m.nama)} <span class="adm-badge">${esc(m.username)}</span></strong><small>${esc((cabangList.find(c => c.id === m.cabangId) || {}).nama || m.cabangId)} · ${esc(m.email || "-")} · Sabuk ${esc(m.sabuk || "-")}</small></div>
+              <div class="adm-row-actions"><button type="button" class="adm-mini" data-sabuk="${esc(m.id)}" data-nama="${esc(m.nama)}">Ubah Sabuk</button></div>
             </div>`).join("") : `<div class="adm-empty">Belum ada akun anggota.</div>`}
         </div>`;
       const form = $("admMemberForm");
@@ -835,12 +932,23 @@
       form.addEventListener("submit", async (ev) => {
         ev.preventDefault();
         const body = {};
-        ["nama", "email", "telepon", "cabangId", "username", "password"].forEach(k => { body[k] = form.elements[k].value.trim(); });
+        ["nama", "email", "telepon", "cabangId", "username", "password", "sabuk"].forEach(k => { body[k] = form.elements[k].value.trim(); });
         try {
           await api("/members", { method: "POST", body });
           toast("Akun anggota dibuat.");
           renderAnggotaSection();
         } catch (err) { toast(err.message); }
+      });
+      $("admBody").querySelectorAll("[data-sabuk]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const sabuk = window.prompt(`Sabuk baru untuk ${btn.dataset.nama}:`, "");
+          if (sabuk === null) return;
+          try {
+            await api(`/members/${btn.dataset.sabuk}`, { method: "PATCH", body: { sabuk } });
+            toast("Data sabuk diperbarui.");
+            renderAnggotaSection();
+          } catch (err) { toast(err.message); }
+        });
       });
     }).catch((err) => { $("admBody").innerHTML = `<div class="adm-empty">${esc(err.message)}</div>`; });
   }
@@ -922,6 +1030,8 @@
         </div>
         <div class="adm-form-actions">
           ${!reg.memberId ? `<button type="button" class="btn btn-ghost btn-sm" id="admActivateReg">Buat Akun Anggota</button>` : ""}
+          <button type="button" class="btn btn-ghost btn-sm" id="admVerifyReg">Tandai Verifikasi Selesai</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="admPayReg">Validasi Pembayaran</button>
           <button type="button" class="btn btn-primary btn-sm" id="admSaveReg">Simpan</button>
         </div>
       </div>
@@ -972,6 +1082,22 @@
       } catch (err) {
         toast(err.message);
       }
+    });
+    const verifyReg = $("admVerifyReg");
+    if (verifyReg) verifyReg.addEventListener("click", async () => {
+      try {
+        await api(`/registrations/${reg.id}`, { method: "PATCH", body: { status: "selesai" } });
+        toast("Pendaftar ditandai verifikasi selesai.");
+        renderPendaftarSection();
+      } catch (err) { toast(err.message); }
+    });
+    const payReg = $("admPayReg");
+    if (payReg) payReg.addEventListener("click", async () => {
+      try {
+        await api(`/registrations/${reg.id}`, { method: "PATCH", body: { statusBayar: "sudah" } });
+        toast("Pembayaran divalidasi.");
+        renderPendaftarSection();
+      } catch (err) { toast(err.message); }
     });
   }
 

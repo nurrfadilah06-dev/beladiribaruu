@@ -1118,5 +1118,177 @@
       "kategori": "Operasional",
       "jumlah": 6000000
     }
+  ],
+  "blog": [
+    {
+      "id": "blog-1",
+      "judul": "Selamat Datang di Era SPP Bulanan",
+      "isi": "Mulai Januari, keanggotaan PERKASA dibayar per bulan (SPP) sesuai paket bela dirimu. Anggota tetap mendapat kelas percobaan gratis pertama dan akses penuh setelah iuran dibayar.",
+      "tanggal": "2027-01-05"
+    },
+    {
+      "id": "blog-2",
+      "judul": "Jadwal Uji Sabuk 2027 Dibuka untuk Umum",
+      "isi": "Tim kami mengadakan ujian kenaikan sabuk untuk semua tingkatan. Bawa dokumen kesehatan, pilih cabang dan lokasi latihanmu. Bisa diikuti umum, tanpa perlu jadi anggota dulu.",
+      "tanggal": "2027-02-14"
+    },
+    {
+      "id": "blog-3",
+      "judul": "Panduan Materi Latihan untuk Anggota Baru",
+      "isi": "Setelah akun anggota aktif, buka menu Anggota untuk melihat materi latihan (video, PDF, artikel) sesuai cabangmu, jadwal latihan, dan jadwal pembayaran.",
+      "tanggal": "2026-12-10"
+    }
+  ],
+  "dojang": [
+    {
+      "id": "TK Pusat Kebayoran",
+      "nama": "TK Pusat Kebayoran",
+      "alamat": "Jl. Melati No. 88, Kebayoran Baru, Jakarta Selatan",
+      "keterangan": "Lantai 2, dekat MRT Blok M · parkir tersedia"
+    },
+    {
+      "id": "TK Tebet",
+      "nama": "TK Tebet",
+      "alamat": "Jl. Tebet Barat Raya No. 34, Tebet, Jakarta Selatan",
+      "keterangan": "Dekat Stasiun Tebet · 10 menit jalan kaki"
+    },
+    {
+      "id": "TK Kemang",
+      "nama": "TK Kemang",
+      "alamat": "Jl. Kemang Raya No. 12A, Mampang Prapatan, Jakarta Selatan",
+      "keterangan": "Dekat Kemang Village · parkir basement"
+    },
+    {
+      "id": "MT Casablanca",
+      "nama": "MT Casablanca",
+      "alamat": "Jl. Raya Casablanca No. 45, Setiabudi, Jakarta Selatan",
+      "keterangan": "Lantai 1, dekat Kota Kasablanka · akses transportasi umum"
+    },
+    {
+      "id": "MT Kuningan",
+      "nama": "MT Kuningan",
+      "alamat": "Jl. Kuningan Mulya No. 21, Kuningan, Jakarta Selatan",
+      "keterangan": "Dekat Kuningan City · parkir luas"
+    },
+    {
+      "id": "MT Tebet",
+      "nama": "MT Tebet",
+      "alamat": "Jl. Tebet Timur Raya No. 9, Tebet, Jakarta Selatan",
+      "keterangan": "Dekat Tebet Eco Park · lingkungan tenang"
+    },
+    {
+      "id": "KR Blok M",
+      "nama": "KR Blok M",
+      "alamat": "Jl. Blok M Square No. 5, Kebayoran Baru, Jakarta Selatan",
+      "keterangan": "Dekat MRT Blok M · akses paling mudah"
+    },
+    {
+      "id": "KR Cipete",
+      "nama": "KR Cipete",
+      "alamat": "Jl. Cipete Raya No. 27, Cipete, Jakarta Selatan",
+      "keterangan": "Dekat MRT Cipete · area residential"
+    },
+    {
+      "id": "KR Kemang Selatan",
+      "nama": "KR Kemang Selatan",
+      "alamat": "Jl. Kemang Selatan VIII No. 3, Mampang Prapatan, Jakarta Selatan",
+      "keterangan": "Lingkungan tenang · parkir jalan"
+    },
+    {
+      "id": "JD Tebet",
+      "nama": "JD Tebet",
+      "alamat": "Jl. Tebet Barat Dalam No. 7, Tebet, Jakarta Selatan",
+      "keterangan": "Dekat Tebet Eco Park · 10 menit dari Stasiun Tebet"
+    },
+    {
+      "id": "JD Kuningan",
+      "nama": "JD Kuningan",
+      "alamat": "Jl. Kuningan Barat No. 18, Setiabudi, Jakarta Selatan",
+      "keterangan": "Pusat perkantoran · parkir gedung tersedia"
+    },
+    {
+      "id": "JD Fatmawati",
+      "nama": "JD Fatmawati",
+      "alamat": "Jl. Fatmawati Raya No. 45, Cipete, Jakarta Selatan",
+      "keterangan": "Dekat MRT Fatmawati · parkir luas"
+    },
+    {
+      "id": "BX Kuningan",
+      "nama": "BX Kuningan",
+      "alamat": "Jl. Kuningan Barat No. 27, Setiabudi, Jakarta Selatan",
+      "keterangan": "Pusat perkantoran · parkir gedung tersedia"
+    },
+    {
+      "id": "BX Satrio",
+      "nama": "BX Satrio",
+      "alamat": "Jl. Prof. Dr. Satrio No. 12, Kuningan, Jakarta Selatan",
+      "keterangan": "Dekat pusat bisnis · akses MRT"
+    },
+    {
+      "id": "BX Mampang",
+      "nama": "BX Mampang",
+      "alamat": "Jl. Mampang Prapatan Raya No. 33, Mampang Prapatan, Jakarta Selatan",
+      "keterangan": "Dekat Kemang · parkir luas"
+    },
+    {
+      "id": "WS Fatmawati",
+      "nama": "WS Fatmawati",
+      "alamat": "Jl. Fatmawati No. 66, Cipete, Jakarta Selatan",
+      "keterangan": "Lantai 1, dekat MRT Fatmawati · parkir luas"
+    },
+    {
+      "id": "WS Cipete Utara",
+      "nama": "WS Cipete Utara",
+      "alamat": "Jl. Cipete Utara No. 15, Cipete, Jakarta Selatan",
+      "keterangan": "Area residential · akses dari MRT Cipete"
+    },
+    {
+      "id": "WS Radio Dalam",
+      "nama": "WS Radio Dalam",
+      "alamat": "Jl. Radio Dalam No. 21, Kebayoran Baru, Jakarta Selatan",
+      "keterangan": "Dekat pusat kuliner · parkir tersedia"
+    }
+  ],
+  "sambutan": [
+    {
+      "judul": "Sambutan PERKASA",
+      "isi": "Selamat datang di PERKASA — klub bela diri dengan 6 cabang ilmu, 18 lokasi latihan, dan program untuk semua usia."
+    },
+    {
+      "judul": "Kursus Percobaan Gratis",
+      "isi": "Setiap calon anggota mendapat satu kelas percobaan gratis sebelum mendaftar. Pilih bela diri dan lokasi pada form pendaftaran, lalu tim kami akan menghubungimu."
+    },
+    {
+      "judul": "Open House Bulanan",
+      "isi": "Kunjungan mingguan ke lokasi latihan untuk mencoba kelas, melihat fasilitas, dan bertanya langsung ke pelatih."
+    }
+  ],
+  "struktur": [
+    {
+      "judul": "Struktur Organisasi",
+      "isi": "PERKASA dipimpin oleh pendiri bersama tim pelatih bersertifikat. Divisi utama: pelatihan, manajemen lokasi, administrasi anggota, dan pengembangan kejuaraan."
+    },
+    {
+      "judul": "Tim Pelatih",
+      "isi": "Ada 12 pelatih bersertifikat nasional dan internasional yang membimbing setiap langkah perjalanan anggota."
+    },
+    {
+      "judul": "Struktur Cabang",
+      "isi": "Enam cabang bela diri (Taekwondo, Muay Thai, Karate, Judo, Tinju, Wushu) masing-masing punya lokasi latihan dan jadwal khusus."
+    }
+  ],
+  "legailitas": [
+    {
+      "judul": "Perlakuan di Area Publik",
+      "isi": "Di area publik, anggota wajib memakai pakaian yang lengkap dan menghormati fasilitas serta orang lain."
+    },
+    {
+      "judul": "Larangan di Fasilitas",
+      "isi": "Larangan: minum minuman di area latihan, makan di ruang pelatihan, dan mengabaikan perintah instruktur."
+    },
+    {
+      "judul": "Kebijakan Kerahasiaan",
+      "isi": "Anggota wajib menjaga kerahasiaan akun, materi latihan, dan jadwal. Data anggota hanya dipakai untuk administrasi keanggotaan."
+    }
   ]
 }

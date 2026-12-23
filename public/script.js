@@ -268,6 +268,191 @@ let faqList = [
   {q:"Di mana lokasi latihan PERKASA?",a:"Kami memiliki 18 lokasi di Jakarta Selatan. Saat memilih bela diri pada form, semua alamat cabang tersebut langsung ditampilkan untuk dipilih."}
 ];
 
+/* ---------- Blog ---------- */
+let blogList = [
+  {
+    "id": "blog-1",
+    "judul": "Selamat Datang di Era SPP Bulanan",
+    "isi": "Mulai Januari, keanggotaan PERKASA dibayar per bulan (SPP) sesuai paket bela dirimu. Anggota tetap mendapat kelas percobaan gratis pertama dan akses penuh setelah iuran dibayar.",
+    "tanggal": "2027-01-05"
+  },
+  {
+    "id": "blog-2",
+    "judul": "Jadwal Uji Sabuk 2027 Dibuka untuk Umum",
+    "isi": "Tim kami mengadakan ujian kenaikan sabuk untuk semua tingkatan. Bawa dokumen kesehatan, pilih cabang dan lokasi latihanmu. Bisa diikuti umum, tanpa perlu jadi anggota dulu.",
+    "tanggal": "2027-02-14"
+  },
+  {
+    "id": "blog-3",
+    "judul": "Panduan Materi Latihan untuk Anggota Baru",
+    "isi": "Setelah akun anggota aktif, buka menu Anggota untuk melihat materi latihan (video, PDF, artikel) sesuai cabangmu, jadwal latihan, dan jadwal pembayaran.",
+    "tanggal": "2026-12-10"
+  }
+];
+
+/* ---------- Dojang ---------- */
+let dojangList = [
+  {
+    "id": "TK Pusat Kebayoran",
+    "nama": "TK Pusat Kebayoran",
+    "alamat": "Jl. Melati No. 88, Kebayoran Baru, Jakarta Selatan",
+    "keterangan": "Lantai 2, dekat MRT Blok M · parkir tersedia"
+  },
+  {
+    "id": "TK Tebet",
+    "nama": "TK Tebet",
+    "alamat": "Jl. Tebet Barat Raya No. 34, Tebet, Jakarta Selatan",
+    "keterangan": "Dekat Stasiun Tebet · 10 menit jalan kaki"
+  },
+  {
+    "id": "TK Kemang",
+    "nama": "TK Kemang",
+    "alamat": "Jl. Kemang Raya No. 12A, Mampang Prapatan, Jakarta Selatan",
+    "keterangan": "Dekat Kemang Village · parkir basement"
+  },
+  {
+    "id": "MT Casablanca",
+    "nama": "MT Casablanca",
+    "alamat": "Jl. Raya Casablanca No. 45, Setiabudi, Jakarta Selatan",
+    "keterangan": "Lantai 1, dekat Kota Kasablanka · akses transportasi umum"
+  },
+  {
+    "id": "MT Kuningan",
+    "nama": "MT Kuningan",
+    "alamat": "Jl. Kuningan Mulya No. 21, Kuningan, Jakarta Selatan",
+    "keterangan": "Dekat Kuningan City · parkir luas"
+  },
+  {
+    "id": "MT Tebet",
+    "nama": "MT Tebet",
+    "alamat": "Jl. Tebet Timur Raya No. 9, Tebet, Jakarta Selatan",
+    "keterangan": "Dekat Tebet Eco Park · lingkungan tenang"
+  },
+  {
+    "id": "KR Blok M",
+    "nama": "KR Blok M",
+    "alamat": "Jl. Blok M Square No. 5, Kebayoran Baru, Jakarta Selatan",
+    "keterangan": "Dekat MRT Blok M · akses paling mudah"
+  },
+  {
+    "id": "KR Cipete",
+    "nama": "KR Cipete",
+    "alamat": "Jl. Cipete Raya No. 27, Cipete, Jakarta Selatan",
+    "keterangan": "Dekat MRT Cipete · area residential"
+  },
+  {
+    "id": "KR Kemang Selatan",
+    "nama": "KR Kemang Selatan",
+    "alamat": "Jl. Kemang Selatan VIII No. 3, Mampang Prapatan, Jakarta Selatan",
+    "keterangan": "Lingkungan tenang · parkir jalan"
+  },
+  {
+    "id": "JD Tebet",
+    "nama": "JD Tebet",
+    "alamat": "Jl. Tebet Barat Dalam No. 7, Tebet, Jakarta Selatan",
+    "keterangan": "Dekat Tebet Eco Park · 10 menit dari Stasiun Tebet"
+  },
+  {
+    "id": "JD Kuningan",
+    "nama": "JD Kuningan",
+    "alamat": "Jl. Kuningan Barat No. 18, Setiabudi, Jakarta Selatan",
+    "keterangan": "Pusat perkantoran · parkir gedung tersedia"
+  },
+  {
+    "id": "JD Fatmawati",
+    "nama": "JD Fatmawati",
+    "alamat": "Jl. Fatmawati Raya No. 45, Cipete, Jakarta Selatan",
+    "keterangan": "Dekat MRT Fatmawati · parkir luas"
+  },
+  {
+    "id": "BX Kuningan",
+    "nama": "BX Kuningan",
+    "alamat": "Jl. Kuningan Barat No. 27, Setiabudi, Jakarta Selatan",
+    "keterangan": "Pusat perkantoran · parkir gedung tersedia"
+  },
+  {
+    "id": "BX Satrio",
+    "nama": "BX Satrio",
+    "alamat": "Jl. Prof. Dr. Satrio No. 12, Kuningan, Jakarta Selatan",
+    "keterangan": "Dekat pusat bisnis · akses MRT"
+  },
+  {
+    "id": "BX Mampang",
+    "nama": "BX Mampang",
+    "alamat": "Jl. Mampang Prapatan Raya No. 33, Mampang Prapatan, Jakarta Selatan",
+    "keterangan": "Dekat Kemang · parkir luas"
+  },
+  {
+    "id": "WS Fatmawati",
+    "nama": "WS Fatmawati",
+    "alamat": "Jl. Fatmawati No. 66, Cipete, Jakarta Selatan",
+    "keterangan": "Lantai 1, dekat MRT Fatmawati · parkir luas"
+  },
+  {
+    "id": "WS Cipete Utara",
+    "nama": "WS Cipete Utara",
+    "alamat": "Jl. Cipete Utara No. 15, Cipete, Jakarta Selatan",
+    "keterangan": "Area residential · akses dari MRT Cipete"
+  },
+  {
+    "id": "WS Radio Dalam",
+    "nama": "WS Radio Dalam",
+    "alamat": "Jl. Radio Dalam No. 21, Kebayoran Baru, Jakarta Selatan",
+    "keterangan": "Dekat pusat kuliner · parkir tersedia"
+  }
+];
+
+/* ---------- Sambutan ---------- */
+let sambutanList = [
+  {
+    "judul": "Sambutan PERKASA",
+    "isi": "Selamat datang di PERKASA — klub bela diri dengan 6 cabang ilmu, 18 lokasi latihan, dan program untuk semua usia."
+  },
+  {
+    "judul": "Kursus Percobaan Gratis",
+    "isi": "Setiap calon anggota mendapat satu kelas percobaan gratis sebelum mendaftar. Pilih bela diri dan lokasi pada form pendaftaran, lalu tim kami akan menghubungimu."
+  },
+  {
+    "judul": "Open House Bulanan",
+    "isi": "Kunjungan mingguan ke lokasi latihan untuk mencoba kelas, melihat fasilitas, dan bertanya langsung ke pelatih."
+  }
+];
+
+/* ---------- Struktur ---------- */
+let strukturList = [
+  {
+    "judul": "Struktur Organisasi",
+    "isi": "PERKASA dipimpin oleh pendiri bersama tim pelatih bersertifikat. Divisi utama: pelatihan, manajemen lokasi, administrasi anggota, dan pengembangan kejuaraan."
+  },
+  {
+    "judul": "Tim Pelatih",
+    "isi": "Ada 12 pelatih bersertifikat nasional dan internasional yang membimbing setiap langkah perjalanan anggota."
+  },
+  {
+    "judul": "Struktur Cabang",
+    "isi": "Enam cabang bela diri (Taekwondo, Muay Thai, Karate, Judo, Tinju, Wushu) masing-masing punya lokasi latihan dan jadwal khusus."
+  }
+];
+
+/* ---------- Legailitas ---------- */
+let legailitasList = [
+  {
+    "judul": "Perlakuan di Area Publik",
+    "isi": "Di area publik, anggota wajib memakai pakaian yang lengkap dan menghormati fasilitas serta orang lain."
+  },
+  {
+    "judul": "Larangan di Fasilitas",
+    "isi": "Larangan: minum minuman di area latihan, makan di ruang pelatihan, dan mengabaikan perintah instruktur."
+  },
+  {
+    "judul": "Kebijakan Kerahasiaan",
+    "isi": "Anggota wajib menjaga kerahasiaan akun, materi latihan, dan jadwal. Data anggota hanya dipakai untuk administrasi keanggotaan."
+  }
+];
+
+/* ---------- Profil situs (diisi dari GET /api/content) ---------- */
+let siteProfile = {};
+
 /* ============================================================
    RENDER
    ============================================================ */
@@ -277,6 +462,7 @@ const icon = id => `<svg><use href="#${id}"></use></svg>`;
 
 function applySiteMeta(profile) {
   const P = profile || {};
+  siteProfile = P;
   const origin = location.origin;
   const canonical = document.querySelector('link[rel="canonical"]');
   if (canonical) canonical.href = origin + "/";
@@ -348,13 +534,13 @@ function renderGaleriFilter(){
 function renderGaleri(){
   const grid = $("galeriGrid");
   if (!grid) return;
-  const list = galeriList.filter(g => g.foto && (activeGaleri === "Semua" || g.jenis === activeGaleri));
+  const list = galeriList.filter(g => activeGaleri === "Semua" || g.jenis === activeGaleri);
   const section = $("galeri");
   if (section) section.classList.toggle("galeri-empty", list.length === 0);
   grid.innerHTML = list.map(g => `
-    <article class="galeri-card reveal" data-foto="${esc(g.foto)}" data-judul="${esc(g.judul)}">
+    <article class="galeri-card reveal" ${g.foto && !g.video ? `data-foto="${esc(g.foto)}"` : ""} data-judul="${esc(g.judul)}">
       <div class="galeri-media">
-        <img src="${esc(g.foto)}" alt="${esc(g.judul)}" loading="lazy">
+        ${g.video ? `<iframe src="${esc(videoEmbed(g.video))}" title="${esc(g.judul)}" loading="lazy" allowfullscreen></iframe>` : g.foto ? `<img src="${esc(g.foto)}" alt="${esc(g.judul)}" loading="lazy">` : `<div class="galeri-placeholder">${icon("i-award")}<span>Foto segera hadir</span></div>`}
         <span class="galeri-badge">${icon("i-award")} ${esc(g.jenis || "Prestasi")}</span>
       </div>
       <div class="galeri-caption"><h3>${esc(g.judul)}</h3><p>${esc(g.keterangan)}</p></div>
@@ -488,6 +674,108 @@ function renderFaq(){
     <details class="faq-item"><summary>${f.q}</summary><p>${f.a}</p></details>`).join("");
 }
 
+function renderSambutan(){
+  const grid = $("sambutanGrid");
+  if (!grid) return;
+  grid.innerHTML = sambutanList.map(s => `
+    <article class="program-card reveal">
+      <h3>${esc(s.judul)}</h3>
+      <p>${esc(s.isi)}</p>
+    </article>`).join("");
+  observeReveals();
+}
+
+function renderStruktur(){
+  const grid = $("strukturGrid");
+  if (!grid) return;
+  grid.innerHTML = strukturList.map(s => `
+    <article class="program-card reveal">
+      <h3>${esc(s.judul)}</h3>
+      <p>${esc(s.isi)}</p>
+    </article>`).join("");
+  observeReveals();
+}
+
+function renderLegailitas(){
+  const grid = $("legailitasGrid");
+  if (!grid) return;
+  grid.innerHTML = legailitasList.map(s => `
+    <article class="program-card reveal">
+      <h3>${esc(s.judul)}</h3>
+      <p>${esc(s.isi)}</p>
+    </article>`).join("");
+  observeReveals();
+}
+
+function renderBlog(){
+  const grid = $("blogGrid");
+  if (!grid) return;
+  grid.innerHTML = blogList.map(b => `
+    <article class="program-card reveal">
+      <h3>${esc(b.judul)}</h3>
+      <p>${esc(b.tanggal || "")}</p>
+      <p>${esc(b.isi)}</p>
+    </article>`).join("");
+  observeReveals();
+}
+
+function renderDojang(){
+  const grid = $("dojangGrid");
+  if (!grid) return;
+  grid.innerHTML = dojangList.map(d => {
+    const alamat = String(d.alamat || "");
+    const src = `https://www.google.com/maps?q=${encodeURIComponent(alamat)}&output=embed`;
+    const fb = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(alamat)}`;
+    return `
+    <article class="cabang-card reveal" data-id="${esc(d.id)}">
+      <div class="card-top"><div class="card-icon">${icon("i-pin")}</div></div>
+      <div class="card-body">
+        <div class="card-title"><h3>${esc(d.nama)}</h3></div>
+        <div class="card-meta">${esc(d.alamat)}</div>
+        <div class="card-desc">${esc(d.keterangan)}</div>
+        <div class="materi-embed"><iframe src="${src}" title="${esc(d.nama)}" loading="lazy"></iframe></div>
+        <a class="btn btn-ghost btn-sm" href="${fb}" target="_blank" rel="noopener">Buka di Google Maps</a>
+      </div>
+    </article>`;
+  }).join("");
+  observeReveals();
+}
+
+let kontakStatsRendered = false;
+function renderKontak(){
+  const stats = $("kunjunganStats");
+  if (stats && !kontakStatsRendered) {
+    kontakStatsRendered = true;
+    fetch("/api/analytics/summary").then(r => r.ok ? r.json() : null).then(d => {
+      if (!d) return;
+      stats.innerHTML = [
+        `<div class="stat"><strong>${d.total}</strong><small>Total Kunjungan</small></div>`,
+        `<div class="stat"><strong>${d.pageview}</strong><small>Pageview</small></div>`,
+        `<div class="stat"><strong>${d.pendaftaran}</strong><small>Pendaftaran</small></div>`,
+        `<div class="stat"><strong>${d.konsultasi}</strong><small>Konsultasi</small></div>`
+      ].join("");
+    }).catch(() => {});
+  }
+  const P = siteProfile || {};
+  const addrEl = $("kontakAddress");
+  if (addrEl) addrEl.textContent = P.address || "Jl. Melati No. 88, Jakarta Selatan";
+  const mailEl = $("kontakEmail");
+  if (mailEl) {
+    const mail = P.email || "info@perkasaclub.id";
+    mailEl.textContent = mail;
+    mailEl.href = `mailto:${mail}`;
+  }
+  const waEl = $("kontakWhatsapp");
+  if (waEl) {
+    const digits = String(P.whatsapp || "").replace(/\D/g, "");
+    if (digits) {
+      const tel = digits.startsWith("0") ? "62" + digits.slice(1) : digits;
+      waEl.href = `https://wa.me/${tel}?text=${encodeURIComponent("Halo PERKASA, saya ingin menghubungi tim")}`;
+    }
+    waEl.textContent = P.whatsapp || "0812-3456-7890";
+  }
+}
+
 /* ============================================================
    FORM PENDAFTARAN
    ============================================================ */
@@ -552,9 +840,19 @@ function setPilihan(id, autoScroll=true){
 
 /* ---------- Modal detail ---------- */
 const modal = $("modal"), modalContent = $("modalContent");
+function cabangBiayaBulanan(c){
+  let sum = 0;
+  (jadwalBayarList || []).forEach(j => { if (j.cabang === c.id || j.cabang === c.nama) sum += Number(j.nominal) || 0; });
+  if (!sum) {
+    const digits = String(c.biaya || "").replace(/[^\d]/g, "");
+    sum = parseInt(digits, 10) || 0;
+  }
+  return sum;
+}
 function openModal(id){
   const c = cabangList.find(x=>x.id===id);
   if(!c) return;
+  const sumBulanan = cabangBiayaBulanan(c);
   modalContent.innerHTML = `
     <div class="modal-hero">
       ${c.foto ? `<img class="modal-photo" src="${esc(c.foto)}" alt="${esc(c.nama)}">` : ""}
@@ -578,7 +876,8 @@ function openModal(id){
         <div class="modal-grid" style="margin-top:16px">
           <div class="modal-info-box"><h4>Pelatih Utama</h4><p><strong style="color:#fff">${c.pelatih}</strong><br>${c.sabuk}</p></div>
           <div class="modal-info-box"><h4>Jadwal Latihan</h4><p>${c.jadwal}</p></div>
-          <div class="modal-info-box"><h4>Biaya</h4><p><strong style="color:#fff">${c.biaya}</strong><br>Kelas percobaan pertama gratis</p></div>
+          <div class="modal-info-box"><h4>Biaya Pendaftaran</h4><p><strong style="color:#fff">${c.biaya}</strong><br>Kelas percobaan pertama gratis</p></div>
+          <div class="modal-info-box"><h4>Biaya Bulanan</h4><p><strong style="color:#fff">${sumBulanan ? "Rp " + sumBulanan.toLocaleString("id-ID") : "-"}</strong><br>Iuran SPP per bulan</p></div>
           <div class="modal-info-box"><h4>Rentang Usia</h4><p>${c.umur}</p></div>
         </div>
         <p style="margin-top:16px">${c.profil.map(p=>"• "+p).join("<br>")}</p>
@@ -836,8 +1135,35 @@ function renderMemberDashboard(data) {
     <div class="anggota-item"><strong>${esc(j.hari)} · ${esc(j.jam)}</strong><small>${esc(j.level || "")} · ${esc(j.pelatih || "")}</small></div>`);
   renderMemberList($("memberBayar"), data.jadwalBayar || [], j => `
     <div class="anggota-item"><strong>${esc(j.nama)} — Rp ${Number(j.nominal || 0).toLocaleString("id-ID")}</strong><small>${esc(j.tanggal || "")} · ${esc(j.keterangan || "")}</small></div>`);
+  renderMemberHome(data);
   memberLoginBox.hidden = true;
   memberPanel.hidden = false;
+}
+
+function renderMemberHome(data){
+  const box = $("memberHome");
+  if (!box) return;
+  const m = currentMember || {};
+  const nama = m.nama || "Anggota";
+  const cabang = cabangList.find(x => x.id === m.cabangId);
+  const jadwal = (data && data.jadwal) || [];
+  const materi = (data && data.materi) || [];
+  const bayar = (data && data.jadwalBayar) || [];
+  const pengumuman = (data && data.pengumuman) || [];
+  const nextBayar = bayar.length ? bayar[0] : null;
+  box.innerHTML = `
+    <div class="anggota-head">
+      <div><h3>Selamat datang, ${esc(nama)}</h3><p>${cabang ? cabang.nama : (m.cabangId || "")} · Sabuk ${esc(m.sabuk || "-")} · Anggota ${esc(m.username || "")}</p></div>
+    </div>
+    <div class="anggota-grid">
+      <div class="anggota-col"><h4>Jumlah Jadwal</h4><div class="anggota-list"><div class="anggota-item"><strong>${jadwal.length}</strong><small>Jumlah jadwal latihan</small></div></div>
+      <div class="anggota-col"><h4>Jumlah Materi</h4><div class="anggota-list"><div class="anggota-item"><strong>${materi.length}</strong><small>Jumlah materi latihan</small></div></div>
+      <div class="anggota-col"><h4>Pembayaran Berikutnya</h4><div class="anggota-list">${nextBayar ? `<div class="anggota-item"><strong>${esc(nextBayar.nama)}</strong><small>${esc(nextBayar.tanggal || "")} · ${esc(nextBayar.keterangan || "")}</small></div>` : `<div class="anggota-item"><strong>Tidak ada</strong><small>Belum ada pembayaran</small></div>`}</div></div>
+    </div>
+    <h4 class="anggota-section-title">Pengumuman</h4>
+    <div class="anggota-list">${pengumuman.length ? pengumuman.map(p => `<div class="anggota-item"><strong>${esc(p.judul)}</strong><small>${esc(p.isi)}</small></div>`).join("") : `<p class="anggota-kosong">Belum ada pengumuman.</p>`}</div>
+  `;
+  box.hidden = false;
 }
 
 async function initMember() {
@@ -978,9 +1304,14 @@ function currentPageName(){
 }
 function showPage(name, scrollTop = true){
   if(!pageNames.has(name)) name = "beranda";
-  sections.forEach(sec => { sec.hidden = sec.dataset.page !== name; });
+  // Mode satu halaman: semua bagian tampil berurutan, menu hanya menggeser ke bagian terkait.
+  sections.forEach(sec => { sec.hidden = false; });
   pageLinks.forEach(link => link.classList.toggle("active", link.dataset.pageLink === name));
-  if(scrollTop) window.scrollTo(0,0);
+  if(scrollTop){
+    const target = name === "beranda" ? null : sections.find(sec => sec.dataset.page === name);
+    if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
+    else window.scrollTo(0,0);
+  }
 }
 function routePage(){
   if(location.hash && !location.hash.startsWith("#/")) return; // biarkan anchor lain (#admin, dsb.)
@@ -1011,8 +1342,18 @@ renderFilter(); renderCabang();
 renderProgram(); renderPelatih();
 renderJadwalFilter(); renderJadwal();
 renderTestimoni(); renderAgenda(); renderFaq();
+renderSambutan(); renderStruktur(); renderLegailitas(); renderBlog(); renderDojang(); renderKontak();
 renderPicker(); renderLokasi(); renderRingkasan();
-fetch("/api/content").then(r => r.ok ? r.json() : null).then(d => { if (d && d.profil) applySiteMeta(d.profil); }).catch(() => {});
+fetch("/api/content").then(r => r.ok ? r.json() : null).then(d => {
+  if (!d) return;
+  if (d.profil) applySiteMeta(d.profil);
+  if (Array.isArray(d.blog)) blogList = d.blog;
+  if (Array.isArray(d.dojang)) dojangList = d.dojang;
+  if (Array.isArray(d.sambutan)) sambutanList = d.sambutan;
+  if (Array.isArray(d.struktur)) strukturList = d.struktur;
+  if (Array.isArray(d.legailitas)) legailitasList = d.legailitas;
+  renderSambutan(); renderStruktur(); renderLegailitas(); renderBlog(); renderDojang(); renderKontak();
+}).catch(() => {});
 initMember();
 if ($("jadwalCabang")) $("jadwalCabang").addEventListener("change", renderJadwal);
 if ($("jadwalLokasi")) $("jadwalLokasi").addEventListener("change", renderJadwal);

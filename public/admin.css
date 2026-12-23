@@ -6,7 +6,7 @@ body.adm-open{overflow:hidden}
 .admin-link{background:none;border:none;color:var(--grey-400);font:inherit;font-size:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px;transition:color .2s}
 .admin-link:hover{color:var(--red-bright)}
 
-.adm-overlay{position:fixed;inset:0;z-index:400;background:rgba(8,8,10,.98);backdrop-filter:blur(8px);display:flex}
+.adm-overlay{position:fixed;inset:0;z-index:400;background:rgba(255,255,255,.98);backdrop-filter:blur(8px);display:flex}
 .adm-overlay[hidden]{display:none}
 
 /* ---------- Login ---------- */
@@ -19,7 +19,7 @@ body.adm-open{overflow:hidden}
 .adm-login-logo.has-logo,.adm-side-mark.has-logo{background:transparent;box-shadow:none;border:1px solid var(--border)}
 .adm-image-preview a{color:var(--red-bright);font-size:.8rem;text-decoration:underline;word-break:break-all}
 .adm-toolbar-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.adm-search{background:var(--black);color:#fff;border:1px solid var(--grey-700);border-radius:8px;padding:9px 12px;font-size:.82rem;outline:none;min-width:220px}
+.adm-search{background:var(--black);color:var(--white);border:1px solid var(--grey-700);border-radius:8px;padding:9px 12px;font-size:.82rem;outline:none;min-width:220px}
 .adm-search:focus{border-color:var(--red)}
 .adm-kicker{display:block;font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--red-bright)}
 .adm-login-card h2{font-family:var(--font-display);font-size:2rem;line-height:1;letter-spacing:.02em;color:var(--white);text-transform:uppercase;margin:2px 0 4px}
@@ -58,18 +58,18 @@ body.adm-open{overflow:hidden}
 .adm-nav{display:flex;flex-direction:column;gap:3px;overflow-y:auto;flex:1;min-height:0}
 .adm-nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid transparent;border-radius:8px;background:none;color:var(--grey-400);font-size:.82rem;font-weight:600;text-align:left;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .adm-nav-item svg{width:17px;height:17px;flex:none}
-.adm-nav-item:hover{background:rgba(255,255,255,.04);color:var(--white)}
+.adm-nav-item:hover{background:rgba(0,0,0,.04);color:var(--white)}
 .adm-nav-item.active{background:rgba(225,29,46,.12);border-color:var(--border-red);color:var(--white)}
 .adm-nav-item.active svg{color:var(--red-bright)}
 .adm-side-foot{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--border)}
-.adm-side-btn{padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--grey-300);font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s}
+.adm-side-btn{padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(0,0,0,.03);color:var(--grey-300);font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s}
 .adm-side-btn:hover{color:var(--white);border-color:var(--grey-500)}
 .adm-side-btn.primary{background:var(--red);border-color:var(--red);color:#fff}
 .adm-side-btn.primary:hover{background:var(--red-bright)}
 
 /* ---------- Main ---------- */
 .adm-main{display:flex;flex-direction:column;min-width:0;min-height:0}
-.adm-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 32px;border-bottom:1px solid var(--border);background:rgba(14,14,17,.92)}
+.adm-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 32px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.92)}
 .adm-top h1{font-family:var(--font-display);font-size:1.9rem;line-height:1;letter-spacing:.03em;color:var(--white);text-transform:uppercase;margin-top:3px}
 .adm-preview{font-size:.78rem;font-weight:700;color:var(--grey-400);border:1px solid var(--border);padding:9px 14px;border-radius:8px;transition:.2s;white-space:nowrap}
 .adm-preview:hover{color:var(--white);border-color:var(--red)}
@@ -93,10 +93,10 @@ body.adm-open{overflow:hidden}
 .adm-row-main strong{display:block;font-size:.9rem;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .adm-row-main small{display:block;font-size:.75rem;color:var(--grey-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .adm-row-actions{display:flex;gap:6px;flex:none}
-.adm-mini{padding:7px 12px;border-radius:7px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--grey-300);font-size:.74rem;font-weight:700;cursor:pointer;transition:.2s}
+.adm-mini{padding:7px 12px;border-radius:7px;border:1px solid var(--border);background:rgba(0,0,0,.04);color:var(--grey-300);font-size:.74rem;font-weight:700;cursor:pointer;transition:.2s}
 .adm-mini:hover{color:var(--white);border-color:var(--grey-500)}
-.adm-mini.danger{color:#ff8b96;border-color:rgba(225,29,46,.25)}
-.adm-mini.danger:hover{background:rgba(225,29,46,.14);color:#fff;border-color:var(--red)}
+.adm-mini.danger{color:#c11a2a;border-color:rgba(225,29,46,.25)}
+.adm-mini.danger:hover{background:rgba(225,29,46,.14);color:var(--red-dark);border-color:var(--red)}
 .adm-empty{padding:36px 20px;text-align:center;border:1px dashed var(--grey-700);border-radius:12px;color:var(--grey-500);font-size:.85rem}
 
 /* ---------- Form ---------- */
@@ -110,16 +110,16 @@ body.adm-open{overflow:hidden}
 .adm-lokasi-row{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--grey-900)}
 .adm-lokasi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .adm-lokasi-grid label{display:flex;flex-direction:column;gap:5px;font-size:.7rem;font-weight:600;color:var(--grey-400)}
-.adm-remove-row{align-self:flex-end;padding:6px 11px;border-radius:6px;border:1px solid rgba(225,29,46,.25);background:none;color:#ff8b96;font-size:.72rem;font-weight:700;cursor:pointer}
-.adm-remove-row:hover{background:rgba(225,29,46,.14);color:#fff}
+.adm-remove-row{align-self:flex-end;padding:6px 11px;border-radius:6px;border:1px solid rgba(225,29,46,.25);background:none;color:#c11a2a;font-size:.72rem;font-weight:700;cursor:pointer}
+.adm-remove-row:hover{background:rgba(225,29,46,.14);color:var(--red-dark)}
 .adm-add-row{align-self:flex-start;padding:9px 14px;border-radius:8px;border:1px dashed var(--grey-700);background:none;color:var(--grey-400);font-size:.76rem;font-weight:700;cursor:pointer}
 .adm-add-row:hover{border-color:var(--red);color:var(--white)}
 
 /* ---------- Data & backup ---------- */
 .adm-json{width:100%;min-height:320px;font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.76rem;line-height:1.6;resize:vertical}
 .adm-note{max-width:820px;padding:13px 16px;border-left:3px solid var(--red);background:rgba(225,29,46,.07);border-radius:0 8px 8px 0;font-size:.8rem;color:var(--grey-300);margin-bottom:18px}
-.adm-danger-btn{background:rgba(225,29,46,.12);border-color:rgba(225,29,46,.4);color:#ff8b96}
-.adm-danger-btn:hover{background:rgba(225,29,46,.2);color:#fff}
+.adm-danger-btn{background:rgba(225,29,46,.12);border-color:rgba(225,29,46,.4);color:#c11a2a}
+.adm-danger-btn:hover{background:rgba(225,29,46,.2);color:var(--red-dark)}
 
 /* ---------- Toast ---------- */
 .adm-toast{position:fixed;right:24px;bottom:24px;z-index:500;padding:13px 20px;border-radius:10px;background:var(--grey-850);border:1px solid var(--border-red);color:var(--white);font-size:.82rem;font-weight:600;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s;max-width:320px}
@@ -155,14 +155,14 @@ body.adm-open{overflow:hidden}
 .adm-nav{display:flex;flex-direction:column;gap:16px;overflow-y:auto;flex:1;min-height:0}
 .adm-nav-group{display:flex;flex-direction:column;gap:3px}
 .adm-nav-label{font-size:.6rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--grey-500);padding:0 12px 6px}
-.adm-user{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.02)}
+.adm-user{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:10px;background:rgba(0,0,0,.02)}
 .adm-user-avatar{width:36px;height:36px;flex:none;border-radius:9px;display:grid;place-items:center;background:linear-gradient(140deg,var(--red),var(--red-dark));color:#fff;font-family:var(--font-display);font-weight:800;font-size:1rem;letter-spacing:.05em}
 .adm-user-info{min-width:0;display:flex;flex-direction:column;gap:3px}
 .adm-user-info strong{font-size:.8rem;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .adm-role{display:inline-flex;align-self:flex-start;font-size:.58rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:20px;border:1px solid var(--border);color:var(--grey-400)}
-.adm-role.superadmin{color:#ffb3ba;border-color:rgba(225,29,46,.45);background:rgba(225,29,46,.12)}
-.adm-role.staff{color:#5eead4;border-color:rgba(94,234,212,.35);background:rgba(94,234,212,.1)}
-.adm-role.pelatih{color:#f0b429;border-color:rgba(240,180,41,.4);background:rgba(240,180,41,.1)}
+.adm-role.superadmin{color:#c11a2a;border-color:rgba(225,29,46,.45);background:rgba(225,29,46,.12)}
+.adm-role.staff{color:#0d9488;border-color:rgba(13,148,136,.35);background:rgba(13,148,136,.1)}
+.adm-role.pelatih{color:#b7791f;border-color:rgba(183,121,31,.4);background:rgba(183,121,31,.1)}
 .adm-badge{display:inline-block;font-size:.56rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red-bright);border:1px solid var(--border-red);background:rgba(225,29,46,.12);border-radius:20px;padding:1px 6px;vertical-align:2px}
 
 .adm-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
@@ -182,7 +182,7 @@ body.adm-open{overflow:hidden}
 .adm-image-preview{width:100%;max-width:320px;aspect-ratio:16/9;border-radius:8px;border:1px dashed var(--grey-700);display:grid;place-items:center;overflow:hidden;color:var(--grey-500);font-size:.75rem;background:var(--black-2)}
 .adm-image-preview img{width:100%;height:100%;object-fit:cover}
 .adm-image-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.adm-file-btn{position:relative;display:inline-flex;align-items:center;padding:8px 13px;border-radius:7px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--grey-300);font-size:.74rem;font-weight:700;cursor:pointer}
+.adm-file-btn{position:relative;display:inline-flex;align-items:center;padding:8px 13px;border-radius:7px;border:1px solid var(--border);background:rgba(0,0,0,.04);color:var(--grey-300);font-size:.74rem;font-weight:700;cursor:pointer}
 .adm-file-btn:hover{color:var(--white);border-color:var(--grey-500)}
 .adm-file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 
@@ -199,14 +199,14 @@ body.adm-open{overflow:hidden}
 
 /* ---------- Pendaftar ---------- */
 .adm-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.adm-chip{padding:7px 12px;border-radius:20px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--grey-400);font-size:.75rem;font-weight:700;cursor:pointer}
+.adm-chip{padding:7px 12px;border-radius:20px;border:1px solid var(--border);background:rgba(0,0,0,.03);color:var(--grey-400);font-size:.75rem;font-weight:700;cursor:pointer}
 .adm-chip b{color:var(--grey-500);font-weight:800;margin-left:3px}
 .adm-chip:hover{color:var(--white);border-color:var(--grey-500)}
 .adm-chip.active{border-color:var(--border-red);background:rgba(225,29,46,.12);color:var(--white)}
 .adm-chip.active b{color:var(--red-bright)}
 .adm-badge.reg-baru{color:var(--red-bright);border-color:var(--border-red);background:rgba(225,29,46,.12)}
-.adm-badge.reg-diproses{color:#f0b429;border-color:rgba(240,180,41,.4);background:rgba(240,180,41,.1)}
-.adm-badge.reg-selesai{color:#3fb950;border-color:rgba(63,185,80,.4);background:rgba(63,185,80,.1)}
+.adm-badge.reg-diproses{color:#b7791f;border-color:rgba(183,121,31,.4);background:rgba(183,121,31,.1)}
+.adm-badge.reg-selesai{color:#1a7f37;border-color:rgba(26,127,55,.4);background:rgba(26,127,55,.1)}
 .adm-reg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .adm-reg-item{padding:13px 15px;border:1px solid var(--border);border-radius:10px;background:var(--grey-900)}
 .adm-reg-item small{display:block;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-500)}

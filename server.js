@@ -122,6 +122,7 @@ function createMember(input) {
     username: String(input.username || "").trim().toLowerCase().slice(0, 60),
     salt,
     hash: hashPassword(input.password, salt).toString("hex"),
+    sabuk: String(input.sabuk || "Putih").trim().slice(0, 40),
     status: "aktif",
     createdAt: new Date().toISOString(),
   };
@@ -131,7 +132,7 @@ function publicMember(member) {
   return {
     id: member.id, nama: member.nama, email: member.email, telepon: member.telepon,
     cabangId: member.cabangId, username: member.username, status: member.status,
-    createdAt: member.createdAt,
+    sabuk: member.sabuk || "", createdAt: member.createdAt,
   };
 }
 
@@ -164,6 +165,9 @@ function migrateDb(database) {
     database.members = [];
     changed = true;
   }
+  database.members.forEach((m) => {
+    if (m.sabuk === undefined) { m.sabuk = "Putih"; changed = true; }
+  });
   if (!Array.isArray(database.memberSessions)) {
     database.memberSessions = [];
     changed = true;
@@ -257,7 +261,7 @@ function securityHeaders() {
     "Content-Security-Policy":
       "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
       "font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; " +
-      "frame-src 'self' https://www.youtube.com https://player.vimeo.com; " +
+      "frame-src 'self' https://www.youtube.com https://player.vimeo.com https://www.google.com; " +
       "media-src 'self' blob:; base-uri 'none'; " +
       "form-action 'self'; frame-ancestors 'none'",
   };
@@ -434,6 +438,7 @@ const CONTENT_ARRAYS = [
   "cabang", "program", "pelatih", "jadwal", "testimoni", "agenda", "faq",
   "prestasi", "galeri", "pengumuman", "konsultasi", "materi", "jadwalBayar",
   "pemasukan", "pengeluaran",
+  "blog", "dojang", "sambutan", "struktur", "legailitas",
 ];
 const PRIVATE_CONTENT_KEYS = ["konsultasi", "materi", "jadwalBayar", "pemasukan", "pengeluaran"];
 
@@ -572,6 +577,24 @@ async function handleApi(req, res, url) {
   }
 
   const memberMatch = url.pathname.match(/^\/api\/members\/([a-f0-9]{12})$/);
+  if (memberMatch && req.method === "PATCH") {
+    if (!sameOrigin(req)) return sendJson(res, 403, { error: "Origin tidak diizinkan." });
+    const auth = requireRole(req, res, ["superadmin", "staff"]);
+    if (!auth) return;
+    const body = await readJson(req);
+    if (!body) return sendJson(res, 400, { error: "Data tidak valid." });
+    const member = db.members.find((m) => m.id === memberMatch[1]);
+    if (!member) return sendJson(res, 404, { error: "Anggota tidak ditemukan." });
+    if (body.sabuk !== undefined) {
+      member.sabuk = String(body.sabuk || "").trim().slice(0, 40);
+    }
+    if (body.cabangId !== undefined) {
+      member.cabangId = String(body.cabangId || "").trim().slice(0, 80);
+    }
+    writeDb();
+    return sendJson(res, 200, publicMember(member));
+  }
+
   if (memberMatch && req.method === "DELETE") {
     if (!sameOrigin(req)) return sendJson(res, 403, { error: "Origin tidak diizinkan." });
     const auth = requireRole(req, res, ["superadmin", "staff"]);
@@ -631,6 +654,7 @@ async function handleApi(req, res, url) {
       materi: (db.content.materi || []).filter((m) => cocok(m.cabang)),
       jadwal: (db.content.jadwal || []).filter((j) => j.cabangId === auth.member.cabangId),
       jadwalBayar: (db.content.jadwalBayar || []).filter((j) => cocok(j.cabang)),
+      pengumuman: db.content.pengumuman || [],
     });
   }
 
@@ -929,6 +953,16 @@ async function handleApi(req, res, url) {
     current.count += 1;
     regAttempts.set(key, current);
     return sendJson(res, 200, { ok: true });
+  }
+
+  if (route === "GET /api/analytics/summary") {
+    const rows = db.analytics || [];
+    return sendJson(res, 200, {
+      total: rows.length,
+      pageview: rows.filter((r) => r.event === "pageview").length,
+      pendaftaran: rows.filter((r) => r.event === "pendaftaran").length,
+      konsultasi: rows.filter((r) => r.event === "konsultasi").length,
+    });
   }
 
   if (route === "GET /api/analytics") {
