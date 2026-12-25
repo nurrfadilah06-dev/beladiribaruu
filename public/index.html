@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <link rel="stylesheet" href="admin.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="admin.css?v=15">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,6 +64,7 @@
       <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9 7c-3 0-5 2-5 5h3v5H3v-5c0-4.4 2.6-7 6-7V7Zm11 0c-3 0-5 2-5 5h3v5h-4v-5c0-4.4 2.6-7 6-7V7Z" fill="currentColor"/></symbol>
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-8 8 9 9 0 0 1-3-.5L4 21l1.5-4A8 8 0 1 1 20 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 11h6m-6 3h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
       <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </defs>
   </svg>
 
@@ -76,14 +77,42 @@
       </a>
       <nav class="nav-menu" id="navMenu">
         <a href="#/beranda" class="nav-link active" data-page-link="beranda">Beranda</a>
-        <a href="#/profil" class="nav-link" data-page-link="profil">Profil</a>
-        <a href="#/cabang" class="nav-link" data-page-link="cabang">Kategori Bela Dari</a>
-        <a href="#/jadwal" class="nav-link" data-page-link="jadwal">Jadwal</a>
-        <a href="#/prestasi" class="nav-link" data-page-link="prestasi">Prestasi</a>
-        <a href="#/blog" class="nav-link" data-page-link="blog">Blog</a>
-        <a href="#/dojang" class="nav-link" data-page-link="dojang">Daftar Dojang</a>
-        <a href="#/galeri" class="nav-link" data-page-link="galeri">Galeri</a>
-        <a href="#/kontak" class="nav-link" data-page-link="kontak">Kontak</a>
+        <div class="nav-group">
+          <button type="button" class="nav-link nav-drop-toggle" aria-expanded="false">Profil <svg><use href="#i-chevron"></use></svg></button>
+          <div class="nav-drop">
+            <a href="#/tentang" class="nav-drop-link" data-page-link="tentang">Tentang Kami</a>
+            <a href="#/sambutan" class="nav-drop-link" data-page-link="sambutan">Sambutan</a>
+            <a href="#/struktur" class="nav-drop-link" data-page-link="struktur">Struktur Organisasi</a>
+            <a href="#/legalitas" class="nav-drop-link" data-page-link="legalitas">Legalitas</a>
+            <a href="#/testimoni" class="nav-drop-link" data-page-link="testimoni">Testimoni</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button type="button" class="nav-link nav-drop-toggle" aria-expanded="false">Program <svg><use href="#i-chevron"></use></svg></button>
+          <div class="nav-drop">
+            <a href="#/cabang" class="nav-drop-link" data-page-link="cabang">Kategori Bela Diri</a>
+            <a href="#/program" class="nav-drop-link" data-page-link="program">Program Latihan</a>
+            <a href="#/pelatih" class="nav-drop-link" data-page-link="pelatih">Tim Pelatih</a>
+            <a href="#/jadwal" class="nav-drop-link" data-page-link="jadwal">Jadwal Latihan</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button type="button" class="nav-link nav-drop-toggle" aria-expanded="false">Prestasi <svg><use href="#i-chevron"></use></svg></button>
+          <div class="nav-drop">
+            <a href="#/prestasi" class="nav-drop-link" data-page-link="prestasi">Prestasi Klub</a>
+            <a href="#/galeri" class="nav-drop-link" data-page-link="galeri">Galeri Foto &amp; Video</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button type="button" class="nav-link nav-drop-toggle" aria-expanded="false">Informasi <svg><use href="#i-chevron"></use></svg></button>
+          <div class="nav-drop">
+            <a href="#/blog" class="nav-drop-link" data-page-link="blog">Blog</a>
+            <a href="#/ruanginfo" class="nav-drop-link" data-page-link="ruanginfo">Pengumuman &amp; Konsultasi</a>
+            <a href="#/informasi" class="nav-drop-link" data-page-link="informasi">Agenda &amp; FAQ</a>
+            <a href="#/kebijakan" class="nav-drop-link" data-page-link="kebijakan">Kebijakan &amp; Privasi</a>
+            <a href="#/kontak" class="nav-drop-link" data-page-link="kontak">Kontak</a>
+          </div>
+        </div>
         <a href="#/anggota" class="nav-link" data-page-link="anggota">Anggota</a>
         <a href="#/daftar" class="btn btn-sm btn-primary nav-cta" data-page-link="daftar">Daftar Sekarang</a>
       </nav>
@@ -144,12 +173,106 @@
             <div class="about-quote">"Kekuatan sejati bukan tentang mengalahkan orang lain, tapi mengalahkan diriku sendiri kemarin." <span>— Master Andi Wijaya, Pendiri</span></div>
           </div>
           <div class="about-side">
-            <div class="info-card reveal"><span class="info-icon"><svg><use href="#i-pin"></use></svg></span><div><h4>18 Lokasi Strategis</h4><p>Tersebar di Jakarta Selatan, akses transportasi umum</p></div></div>
-            <div class="info-card reveal"><span class="info-icon"><svg><use href="#i-clock"></use></svg></span><div><h4>Jadwal Fleksibel</h4><p>Pagi, siang, malam · 6 hari seminggu</p></div></div>
-            <div class="info-card reveal"><span class="info-icon"><svg><use href="#i-users"></use></svg></span><div><h4>Pelatih Berpengalaman</h4><p>12 instruktur bersertifikat nasional &amp; internasional</p></div></div>
-            <div class="info-card reveal"><span class="info-icon"><svg><use href="#i-award"></use></svg></span><div><h4>Prestasi Terbukti</h4><p>86 medali dari berbagai kejuaraan sejak 2009</p></div></div>
+            <div class="info-card reveal"><span class="info-icon"><svg><use href="#i-star"></use></svg></span><div><h4>Visi</h4><p>Menjadi klub bela diri rujukan yang membentuk atlet berprestasi dan pribadi berkarakter.</p></div></div>
+            <div class="info-card reveal"><span class="info-icon"><svg><use href="#i-check"></use></svg></span><div><h4>Misi</h4><p>Latihan terstruktur, pelatih bersertifikat, dan lingkungan aman untuk semua usia.</p></div></div>
+            <div class="info-card reveal"><span class="info-icon"><svg><use href="#i-users"></use></svg></span><div><h4>Nilai Kami</h4><p>Disiplin · Hormat · Ketahanan · Fokus · Keberanian</p></div></div>
+            <div class="info-card reveal"><span class="info-icon"><svg><use href="#i-award"></use></svg></span><div><h4>Berdiri Sejak 2009</h4><p>Lebih dari satu dekade membina generasi atlet dan pecinta bela diri.</p></div></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ SAMBUTAN ============ -->
+    <section class="section" id="sambutan" data-page="sambutan">
+      <div class="container">
+        <div class="section-head">
+          <div><h2 class="section-title">SAMBUTAN</h2></div>
+          <p class="section-lead">Pesan dan komitmen kami untuk seluruh anggota dan calon anggota.</p>
+        </div>
+        <div id="sambutanGrid" class="program-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ STRUKTUR ORGANISASI ============ -->
+    <section class="section" id="struktur" data-page="struktur">
+      <div class="container">
+        <div class="section-head">
+          <div><h2 class="section-title">STRUKTUR ORGANISASI</h2></div>
+          <p class="section-lead">Bagaimana PERKASA dikelola, dari pelatih hingga cabang.</p>
+        </div>
+        <div id="strukturGrid" class="program-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ LEGAILITAS ============ -->
+    <section class="section" id="legalitas" data-page="legalitas">
+      <div class="container">
+        <div class="section-head">
+          <div><h2 class="section-title">LEGALITAS</h2></div>
+          <p class="section-lead">Tata krama dan tanggung jawab setiap anggota di area publik dan fasilitas.</p>
+        </div>
+        <div id="legailitasGrid" class="program-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONI ============ -->
+    <section class="section testimoni" id="testimoni" data-page="testimoni">
+      <div class="container">
+        <div class="section-head">
+          <div><h2 class="section-title">KATA <span>MEREKA</span></h2></div>
+          <p class="section-lead">Cerita nyata dari anggota yang telah menjalani latihan bersama kami.</p>
+        </div>
+        <div class="testimoni-grid" id="testimoniGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ CABANG ============ -->
+    <section class="section cabang" id="cabang" data-page="cabang">
+      <div class="container">
+        <div class="section-head">
+          <div><h2 class="section-title">PILIH <span>ILMU MU</span></h2></div>
+          <p class="section-lead">Enam cabang bela diri, satu standar kualitas. Saring berdasarkan kategori, lalu klik kartu untuk profil, prestasi, dan pendaftaran.</p>
+        </div>
+        <div class="filter-bar" id="filterBar"></div>
+        <div class="cabang-grid" id="cabangGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PROGRAM ============ -->
+    <section class="section program" id="program" data-page="program">
+      <div class="container">
+        <div class="section-head">
+          <div><h2 class="section-title">ADA <span>Untuk Semua</span></h2></div>
+          <p class="section-lead">Kelas dibagi berdasarkan usia dan tujuan, sehingga setiap anggota mendapat latihan yang sesuai dengan kebutuhannya.</p>
+        </div>
+        <div class="program-grid" id="programGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PELATIH ============ -->
+    <section class="section pelatih" id="pelatih" data-page="pelatih">
+      <div class="container">
+        <div class="section-head">
+          <div><h2 class="section-title">GURU <span>&amp; PENDAMPING</span></h2></div>
+          <p class="section-lead">Mereka bukan hanya instruktur, tapi juga pembimbing yang mendampingi setiap langkah perjalanan bela dirimu.</p>
+        </div>
+        <div class="pelatih-grid" id="pelatihGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ JADWAL LATIHAN ============ -->
+    <section class="section jadwal" id="jadwal" data-page="jadwal">
+      <div class="container">
+        <div class="section-head">
+          <div><h2 class="section-title">JADWAL <span>LATIHAN</span></h2></div>
+          <p class="section-lead">Pilih hari, cabang, atau lokasi untuk melihat jadwal latihan yang tersedia.</p>
+        </div>
+        <div class="jadwal-filter">
+          <div class="day-tabs" id="dayTabs"></div>
+          <select id="jadwalCabang" aria-label="Filter cabang"><option value="">Semua cabang</option></select>
+          <select id="jadwalLokasi" aria-label="Filter lokasi"><option value="">Semua lokasi</option></select>
+        </div>
+        <div class="jadwal-list" id="jadwalList"></div>
       </div>
     </section>
 
@@ -176,85 +299,30 @@
       </div>
     </section>
 
-    <!-- ============ CABANG ============ -->
-    <section class="section cabang" id="cabang" data-page="cabang">
+    <!-- ============ DAFTAR DOJANG ============ -->
+    <section class="section" id="dojang" data-page="dojang">
       <div class="container">
         <div class="section-head">
-          <div><h2 class="section-title">PILIH <span>ILMU MU</span></h2></div>
-          <p class="section-lead">Enam cabang bela diri, satu standar kualitas. Saring berdasarkan kategori, lalu klik kartu untuk profil, prestasi, dan pendaftaran.</p>
+          <div><h2 class="section-title">DAFTAR DOJANG</h2></div>
+          <p class="section-lead">Daftar lokasi latihan untuk setiap cabang.</p>
         </div>
-        <div class="filter-bar" id="filterBar"></div>
-        <div class="cabang-grid" id="cabangGrid"></div>
+        <div id="dojangGrid" class="cabang-grid"></div>
       </div>
     </section>
 
-    <!-- ============ JADWAL LATIHAN ============ -->
-    <section class="section jadwal" id="jadwal" data-page="jadwal">
+    <!-- ============ BLOG ============ -->
+    <section class="section" id="blog" data-page="blog">
       <div class="container">
         <div class="section-head">
-          <div><h2 class="section-title">JADWAL <span>LATIHAN</span></h2></div>
-          <p class="section-lead">Pilih hari, cabang, atau lokasi untuk melihat jadwal latihan yang tersedia.</p>
+          <div><h2 class="section-title">BLOG</h2></div>
+          <p class="section-lead">Berita dan panduan untuk anggota dan calon anggota.</p>
         </div>
-        <div class="jadwal-filter">
-          <div class="day-tabs" id="dayTabs"></div>
-          <select id="jadwalCabang" aria-label="Filter cabang"><option value="">Semua cabang</option></select>
-          <select id="jadwalLokasi" aria-label="Filter lokasi"><option value="">Semua lokasi</option></select>
-        </div>
-        <div class="jadwal-list" id="jadwalList"></div>
-      </div>
-    </section>
-
-    <!-- ============ PROGRAM ============ -->
-    <section class="section program" id="program" data-page="program">
-      <div class="container">
-        <div class="section-head">
-          <div><h2 class="section-title">ADA <span>Untuk Semua</span></h2></div>
-          <p class="section-lead">Kelas dibagi berdasarkan usia dan tujuan, sehingga setiap anggota mendapat latihan yang sesuai dengan kebutuhannya.</p>
-        </div>
-        <div class="program-grid" id="programGrid"></div>
-      </div>
-    </section>
-
-    <!-- ============ PELATIH ============ -->
-    <section class="section pelatih" id="pelatih" data-page="tentang">
-      <div class="container">
-        <div class="section-head">
-          <div><h2 class="section-title">GURU <span>&amp; PENDAMPING</span></h2></div>
-          <p class="section-lead">Mereka bukan hanya instruktur, tapi juga pembimbing yang mendampingi setiap langkah perjalanan bela dirimu.</p>
-        </div>
-        <div class="pelatih-grid" id="pelatihGrid"></div>
-      </div>
-    </section>
-
-    <!-- ============ TESTIMONI ============ -->
-    <section class="section testimoni" id="testimoni" data-page="tentang">
-      <div class="container">
-        <div class="section-head">
-          <div><h2 class="section-title">KATA <span>MEREKA</span></h2></div>
-          <p class="section-lead">Cerita nyata dari anggota yang telah menjalani latihan bersama kami.</p>
-        </div>
-        <div class="testimoni-grid" id="testimoniGrid"></div>
-      </div>
-    </section>
-
-    <!-- ============ AGENDA & FAQ ============ -->
-    <section class="section info-extra" id="informasi" data-page="tentang">
-      <div class="container info-extra-grid">
-        <div>
-          
-          <h2 class="section-title">ACARA <span>&amp; EVENT</span></h2>
-          <div class="agenda-list" id="agendaGrid"></div>
-        </div>
-        <div>
-          
-          <h2 class="section-title">YANG SERING <span>DITANYA</span></h2>
-          <div class="faq-list" id="faqList"></div>
-        </div>
+        <div id="blogGrid" class="program-grid"></div>
       </div>
     </section>
 
     <!-- ============ PENGUMUMAN & KONSULTASI ============ -->
-    <section class="section ruang-info" id="ruangInfo" data-page="informasi">
+    <section class="section ruang-info" id="ruangInfo" data-page="ruanginfo">
       <div class="container info-extra-grid">
         <div>
           <h2 class="section-title">PENGUMUMAN <span>&amp; INFO</span></h2>
@@ -276,8 +344,24 @@
       </div>
     </section>
 
+    <!-- ============ AGENDA & FAQ ============ -->
+    <section class="section info-extra" id="informasi" data-page="informasi">
+      <div class="container info-extra-grid">
+        <div>
+          
+          <h2 class="section-title">ACARA <span>&amp; EVENT</span></h2>
+          <div class="agenda-list" id="agendaGrid"></div>
+        </div>
+        <div>
+          
+          <h2 class="section-title">YANG SERING <span>DITANYA</span></h2>
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ KETENTUAN & PRIVASI ============ -->
-    <section class="section kebijakan" id="kebijakan" data-page="informasi">
+    <section class="section kebijakan" id="kebijakan" data-page="kebijakan">
       <div class="container">
         <h2 class="section-title">KETENTUAN <span>&amp; PRIVASI</span></h2>
         <div class="kebijakan-grid">
@@ -293,76 +377,6 @@
       </div>
     </section>
 
-    <!-- ============ PROFIL PERKASA ============ -->
-    <section class="section" id="profil" data-page="profil">
-      <div class="container">
-        <div class="section-head">
-          <div><h2 class="section-title">PROFIL <span>PERKASA</span></h2></div>
-          <p class="section-lead">Informasi utama klub, struktur, dan kontak.</p>
-        </div>
-        <div id="profilLinks">
-          <a href="#/sambutan" data-page-link="sambutan">Sambutan</a>
-          <a href="#/struktur" data-page-link="struktur">Struktur Organisasi</a>
-          <a href="#/legailitas" data-page-link="legailitas">Legailitas</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SAMBUTAN ============ -->
-    <section class="section" id="sambutan" data-page="sambutan">
-      <div class="container">
-        <div class="section-head">
-          <div><h2 class="section-title">SAMBUTAN</h2></div>
-          <p class="section-lead">Kebahagiaan dan keterbukaan awal kami untuk semua orang.</p>
-        </div>
-        <div id="sambutanGrid" class="program-grid"></div>
-      </div>
-    </section>
-
-    <!-- ============ STRUKTUR ORGANISASI ============ -->
-    <section class="section" id="struktur" data-page="struktur">
-      <div class="container">
-        <div class="section-head">
-          <div><h2 class="section-title">STRUKTUR ORGANISASI</h2></div>
-          <p class="section-lead">Bagaimana PERKASA dikelola, dari pelatih hingga cabang.</p>
-        </div>
-        <div id="strukturGrid" class="program-grid"></div>
-      </div>
-    </section>
-
-    <!-- ============ LEGAILITAS ============ -->
-    <section class="section" id="legailitas" data-page="legailitas">
-      <div class="container">
-        <div class="section-head">
-          <div><h2 class="section-title">LEGAILITAS</h2></div>
-          <p class="section-lead">Tata krama dan tanggung jawab setiap anggota di area publik dan fasilitas.</p>
-        </div>
-        <div id="legailitasGrid" class="program-grid"></div>
-      </div>
-    </section>
-
-    <!-- ============ BLOG ============ -->
-    <section class="section" id="blog" data-page="blog">
-      <div class="container">
-        <div class="section-head">
-          <div><h2 class="section-title">BLOG</h2></div>
-          <p class="section-lead">Berita dan panduan untuk anggota dan calon anggota.</p>
-        </div>
-        <div id="blogGrid" class="program-grid"></div>
-      </div>
-    </section>
-
-    <!-- ============ DAFTAR DOJANG ============ -->
-    <section class="section" id="dojang" data-page="dojang">
-      <div class="container">
-        <div class="section-head">
-          <div><h2 class="section-title">DAFTAR DOJANG</h2></div>
-          <p class="section-lead">Daftar lokasi latihan untuk setiap cabang.</p>
-        </div>
-        <div id="dojangGrid" class="cabang-grid"></div>
-      </div>
-    </section>
-
     <!-- ============ KONTAK ============ -->
     <section class="section" id="kontak" data-page="kontak">
       <div class="container">
@@ -375,7 +389,10 @@
           <div class="info-card reveal"><span class="info-icon"><svg><use href="#i-chat"></use></svg></span><div><h4>WhatsApp</h4><p><a id="kontakWhatsapp" href="https://wa.me/6281234567890?text=Halo%20PERKASA%2C%20saya%20ingin%20menghubungi%20tim">0812-3456-7890</a></p></div></div>
           <div class="info-card reveal"><span class="info-icon"><svg><use href="#i-bolt"></use></svg></span><div><h4>Email</h4><a id="kontakEmail" href="mailto:info@perkasaclub.id">info@perkasaclub.id</a></div></div>
         </div>
-        <div id="kunjunganStats"></div>
+        <div class="kunjungan-panel">
+          <h4>Statistik Kunjungan</h4>
+          <div id="kunjunganStats"></div>
+        </div>
       </div>
     </section>
 
@@ -388,46 +405,57 @@
         </div>
 
         <div class="anggota-login" id="anggotaLogin">
-          <form class="daftar-form" id="memberLoginForm" novalidate style="max-width:480px;margin-inline:auto">
-            <div class="form-group"><label for="memberUser">Username</label><input type="text" id="memberUser" placeholder="Username anggota" required></div>
-            <div class="form-group"><label for="memberPass">Password</label><input type="password" id="memberPass" placeholder="Password" required></div>
-            <button type="submit" class="btn btn-primary btn-block btn-lg">Masuk</button>
-            <p class="form-error" id="memberError" hidden></p>
-          </form>
-          <button type="button" class="adm-textbtn" id="forgotToggle">Lupa password?</button>
-            <form class="member-subform" id="forgotForm" hidden>
+          <div class="member-login-card">
+            <div class="member-login-head">
+              <span class="member-login-icon"><svg><use href="#i-users"></use></svg></span>
+              <div><h3>Masuk Area Anggota</h3><p>Gunakan username dan password dari admin klub.</p></div>
+            </div>
+            <form class="member-form" id="memberLoginForm" novalidate>
+              <div class="form-group"><label for="memberUser">Username</label><input type="text" id="memberUser" placeholder="Username anggota" autocomplete="username" required></div>
+              <div class="form-group"><label for="memberPass">Password</label><input type="password" id="memberPass" placeholder="Password" autocomplete="current-password" required></div>
+              <button type="submit" class="btn btn-primary btn-block btn-lg">Masuk</button>
+              <p class="form-error" id="memberError" hidden></p>
+            </form>
+            <button type="button" class="member-link" id="forgotToggle">Lupa password?</button>
+            <form class="member-form member-subform" id="forgotForm" hidden>
               <div class="form-group"><label for="forgotUser">Username / Email / WhatsApp</label><input type="text" id="forgotUser" placeholder="Username, email, atau nomor WhatsApp"></div>
               <button type="submit" class="btn btn-ghost btn-block btn-sm">Minta Token Reset</button>
               <p class="form-note" id="forgotResult" hidden></p>
             </form>
-            <form class="member-subform" id="resetForm" hidden>
+            <form class="member-form member-subform" id="resetForm" hidden>
               <div class="form-group"><label for="resetToken">Token Reset</label><input type="text" id="resetToken" placeholder="Masukkan token"></div>
               <div class="form-group"><label for="resetPass">Password Baru</label><input type="password" id="resetPass" placeholder="Minimal 8 karakter"></div>
               <button type="submit" class="btn btn-primary btn-block btn-sm">Simpan Password</button>
               <p class="form-error" id="resetError" hidden></p>
             </form>
+          </div>
         </div>
 
         <div class="anggota-panel" id="anggotaPanel" hidden>
-          <div class="anggota-head">
-            <div><h3 id="memberSapa">Selamat datang</h3><p id="memberMeta"></p></div>
-            <button type="button" class="btn btn-ghost btn-sm" id="memberLogout">Keluar</button>
+          <div class="member-hero">
+            <div class="member-hero-info">
+              <div class="member-avatar" id="memberAvatar" aria-hidden="true">A</div>
+              <div class="member-hero-text"><h3 id="memberSapa">Selamat datang</h3><p id="memberMeta"></p></div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm member-logout" id="memberLogout">Keluar</button>
           </div>
 
           <div id="memberHome" hidden></div>
 
-          <details class="faq-item" style="margin-bottom:20px">
-            <summary>Profil Saya</summary>
-            <form class="member-subform" id="memberProfileForm">
-              <div class="form-group"><label for="profNama">Nama</label><input type="text" id="profNama"></div>
-              <div class="form-group"><label for="profEmail">Email</label><input type="text" id="profEmail"></div>
-              <div class="form-group"><label for="profTelepon">WhatsApp</label><input type="text" id="profTelepon"></div>
+          <details class="member-card member-profile">
+            <summary>Profil Saya <span>Ubah nama, email, atau WhatsApp</span></summary>
+            <form class="member-form" id="memberProfileForm">
+              <div class="member-form-grid">
+                <div class="form-group"><label for="profNama">Nama</label><input type="text" id="profNama"></div>
+                <div class="form-group"><label for="profEmail">Email</label><input type="text" id="profEmail"></div>
+                <div class="form-group"><label for="profTelepon">WhatsApp</label><input type="text" id="profTelepon"></div>
+              </div>
               <button type="submit" class="btn btn-primary btn-sm">Simpan Profil</button>
               <p class="form-note" id="profResult" hidden>Profil tersimpan.</p>
             </form>
           </details>
 
-          <div class="anggota-materi">
+          <div class="anggota-materi member-card">
             <h4 class="anggota-section-title">Materi Latihan</h4>
             <div class="materi-tools">
               <div class="materi-tabs" id="materiTabs"></div>
@@ -440,8 +468,8 @@
           </div>
 
           <div class="anggota-grid">
-            <div class="anggota-col"><h4>Jadwal Saya</h4><div id="memberJadwal" class="anggota-list"></div></div>
-            <div class="anggota-col"><h4>Jadwal Pembayaran</h4><div id="memberBayar" class="anggota-list"></div></div>
+            <div class="anggota-col member-card"><h4>Jadwal Saya</h4><div id="memberJadwal" class="anggota-list"></div></div>
+            <div class="anggota-col member-card"><h4>Jadwal Pembayaran</h4><div id="memberBayar" class="anggota-list"></div></div>
           </div>
         </div>
       </div>
@@ -526,8 +554,9 @@
         <a href="#/beranda" class="brand"><span class="brand-mark"><svg><use href="#i-bolt"></use></svg></span><span class="brand-text">PERKASA<em>MARTIAL ARTS CLUB</em></span></a>
         <p id="footerTagline">Tempa tubuh, tajamkan jiwa. Membentuk disiplin dan mental juara sejak 2009.</p>
       </div>
-      <div class="footer-col"><h5>Navigasi</h5><a href="#/beranda" data-page-link="beranda">Beranda</a><a href="#/profil" data-page-link="profil">Profil</a><a href="#/cabang" data-page-link="cabang">Kategori Bela Dari</a><a href="#/jadwal" data-page-link="jadwal">Jadwal</a><a href="#/prestasi" data-page-link="prestasi">Prestasi</a><a href="#/blog" data-page-link="blog">Blog</a><a href="#/dojang" data-page-link="dojang">Daftar Dojang</a><a href="#/galeri" data-page-link="galeri">Galeri</a><a href="#/kontak" data-page-link="kontak">Kontak</a></div>
-      <div class="footer-col" id="footerCabangCol"><h5>Cabang</h5><a href="#cabang" data-cabang-link="taekwondo">Taekwondo</a><a href="#cabang" data-cabang-link="muaythai">Muay Thai</a><a href="#cabang" data-cabang-link="karate">Karate</a><a href="#cabang" data-cabang-link="judo">Judo</a><a href="#cabang" data-cabang-link="tinju">Tinju</a><a href="#cabang" data-cabang-link="wushu">Wushu</a></div>
+      <div class="footer-col"><h5>Navigasi</h5><a href="#/beranda" data-page-link="beranda">Beranda</a><a href="#/tentang" data-page-link="tentang">Tentang Kami</a><a href="#/prestasi" data-page-link="prestasi">Prestasi</a><a href="#/kontak" data-page-link="kontak">Kontak</a></div>
+      <div class="footer-col" id="footerCabangCol"><h5>Kategori Bela Diri</h5><a href="#cabang" data-cabang-link="taekwondo">Taekwondo</a><a href="#cabang" data-cabang-link="muaythai">Muay Thai</a><a href="#cabang" data-cabang-link="karate">Karate</a><a href="#cabang" data-cabang-link="judo">Judo</a><a href="#cabang" data-cabang-link="tinju">Tinju</a><a href="#cabang" data-cabang-link="wushu">Wushu</a></div>
+      <div class="footer-col"><h5>Informasi</h5><a href="#/blog" data-page-link="blog">Blog</a><a href="#/ruanginfo" data-page-link="ruanginfo">Pengumuman</a><a href="#/informasi" data-page-link="informasi">Agenda &amp; FAQ</a><a href="#/galeri" data-page-link="galeri">Galeri</a><a href="#/anggota" data-page-link="anggota">Area Anggota</a></div>
       <div class="footer-col" id="footerContact"><h5>Hubungi Kami</h5><p>Jl. Melati No. 88<br>Jakarta Selatan</p><p>WhatsApp: 0812-3456-7890<br>Email: info@perkasaclub.id</p></div>
     </div>
     <div class="container footer-bottom"><span>© 2026 PERKASA Martial Arts Club. Seluruh hak dilindungi.</span><button type="button" class="admin-link" id="adminOpen">Admin</button></div>
@@ -553,8 +582,8 @@
     </div>
   </div>
 
-  <script src="script.js?v=3"></script>
-  <script src="admin.js?v=3"></script>
+  <script src="script.js?v=15"></script>
+  <script src="admin.js?v=15"></script>
 </body>
 </html>
 

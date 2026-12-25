@@ -136,7 +136,8 @@
         { key: "foto", label: "Foto Cabang", type: "image", wide: true, hint: "PNG/JPG/WebP/GIF, maks 3 MB. Tampil di detail cabang." },
         { key: "unggulan", label: "Prestasi Unggulan", type: "text" },
         { key: "jadwal", label: "Jadwal", type: "text" },
-        { key: "biaya", label: "Biaya Bulanan", type: "text", placeholder: "Rp 350.000 / bulan" },
+        { key: "biaya", label: "Iuran Bulanan", type: "text", placeholder: "Rp 350.000 / bulan" },
+        { key: "biayaPendaftaran", label: "Biaya Pendaftaran", type: "text", placeholder: "Rp 150.000" },
         { key: "umur", label: "Rentang Usia", type: "text" },
         { key: "pelatih", label: "Pelatih Utama", type: "text" },
         { key: "sabuk", label: "Sertifikasi / Sabuk", type: "text" },
@@ -325,9 +326,9 @@
       titleKey: "judul",
       title: (b) => b.judul,
       meta: (b) => b.tanggal || "",
+      idFromTitle: true,
       blank: () => ({ id: "blog-baru", judul: "Judul Baru", isi: "", tanggal: "2027-01-01" }),
       fields: [
-        { key: "id", label: "ID", type: "text" },
         { key: "judul", label: "Judul", type: "text" },
         { key: "isi", label: "Isi", type: "textarea", rows: 4, wide: true },
         { key: "tanggal", label: "Tanggal", type: "text", placeholder: "YYYY-MM-DD" },
@@ -342,9 +343,9 @@
       titleKey: "nama",
       title: (d) => d.nama,
       meta: (d) => d.alamat || "",
+      idFromTitle: true,
       blank: () => ({ id: "dojang-baru", nama: "Dojang Baru", alamat: "", keterangan: "" }),
       fields: [
-        { key: "id", label: "ID", type: "text" },
         { key: "nama", label: "Nama", type: "text" },
         { key: "alamat", label: "Alamat", type: "text" },
         { key: "keterangan", label: "Keterangan", type: "textarea", wide: true },
@@ -359,6 +360,7 @@
       titleKey: "judul",
       title: (s) => s.judul,
       meta: (s) => "",
+      idFromTitle: true,
       blank: () => ({ id: "sambutan-baru", judul: "Judul Baru", isi: "" }),
       fields: [
         { key: "judul", label: "Judul", type: "text" },
@@ -374,6 +376,7 @@
       titleKey: "judul",
       title: (s) => s.judul,
       meta: (s) => "",
+      idFromTitle: true,
       blank: () => ({ id: "struktur-baru", judul: "Judul Baru", isi: "" }),
       fields: [
         { key: "judul", label: "Judul", type: "text" },
@@ -381,14 +384,15 @@
       ],
     },
     legailitas: {
-      label: "Legailitas",
-      singular: "Legailitas",
-      desc: "Isi halaman Legailitas.",
+      label: "Legalitas",
+      singular: "Legalitas",
+      desc: "Isi halaman Legalitas.",
       get: () => legailitasList,
       set: (v) => { legailitasList = v; },
       titleKey: "judul",
       title: (s) => s.judul,
       meta: (s) => "",
+      idFromTitle: true,
       blank: () => ({ id: "legailitas-baru", judul: "Judul Baru", isi: "" }),
       fields: [
         { key: "judul", label: "Judul", type: "text" },
@@ -597,7 +601,7 @@
   function applyFooterCabangLinks() {
     const col = $("footerCabangCol");
     if (!col) return;
-    col.innerHTML = `<h5>Cabang</h5>` +
+    col.innerHTML = `<h5>Kategori Bela Diri</h5>` +
       cabangList.map((c) => `<a href="#cabang" data-cabang-link="${esc(c.id)}">${esc(c.nama)}</a>`).join("");
     col.querySelectorAll("[data-cabang-link]").forEach((a) => {
       a.addEventListener("click", (e) => { e.preventDefault(); openModal(a.dataset.cabangLink); });
@@ -742,11 +746,13 @@
     { id: "dojang", label: "Dojang", icon: "i-pin", group: "Konten", roles: CONTENT_ROLES, render: () => renderCollection("dojang") },
     { id: "sambutan", label: "Sambutan", icon: "i-bolt", group: "Konten", roles: CONTENT_ROLES, render: () => renderCollection("sambutan") },
     { id: "struktur", label: "Struktur Organisasi", icon: "i-users", group: "Konten", roles: CONTENT_ROLES, render: () => renderCollection("struktur") },
-    { id: "legailitas", label: "Legailitas", icon: "i-check", group: "Konten", roles: CONTENT_ROLES, render: () => renderCollection("legailitas") },
+    { id: "legailitas", label: "Legalitas", icon: "i-check", group: "Konten", roles: CONTENT_ROLES, render: () => renderCollection("legailitas") },
     { id: "konsultasi", label: "Pesan Konsultasi", icon: "i-chat", group: "Operasional", roles: ["superadmin", "staff"], render: () => renderCollection("konsultasi") },
     { id: "anggota", label: "Akun Anggota", icon: "i-users", group: "Anggota", roles: ["superadmin", "staff"], render: renderAnggotaSection },
     { id: "materi", label: "Materi Anggota", icon: "i-star", group: "Anggota", roles: CONTENT_ROLES, render: () => renderCollection("materi") },
     { id: "jadwalBayar", label: "Jadwal Pembayaran", icon: "i-clock", group: "Anggota", roles: CONTENT_ROLES, render: () => renderCollection("jadwalBayar") },
+    { id: "iuran", label: "Iuran Anggota", icon: "i-clock", group: "Anggota", roles: ["superadmin", "staff"], render: renderIuranSection },
+    { id: "sabuk", label: "Riwayat Sabuk", icon: "i-award", group: "Anggota", roles: ["superadmin", "staff"], render: renderSabukSection },
     { id: "pemasukan", label: "Pemasukan", icon: "i-award", group: "Keuangan", roles: ["superadmin", "staff"], render: () => renderCollection("pemasukan") },
     { id: "pengeluaran", label: "Pengeluaran", icon: "i-arrow", group: "Keuangan", roles: ["superadmin", "staff"], render: () => renderCollection("pengeluaran") },
     { id: "pendaftar", label: "Pendaftar", icon: "i-users", group: "Operasional", roles: ["superadmin", "staff"], render: renderPendaftarSection },
@@ -865,6 +871,9 @@
         if (!box) return;
         box.innerHTML = [
           { label: "Kunjungan", value: a.total || 0, target: "ringkasan" },
+          { label: "Hari Ini", value: a.today || 0, target: "ringkasan" },
+          { label: "Bulan Ini", value: a.month || 0, target: "ringkasan" },
+          { label: "Tahun Ini", value: a.year || 0, target: "ringkasan" },
           { label: "Belum Bayar", value: f.belumBayar, target: "pendaftar" },
           { label: "Sudah Bayar", value: f.sudahBayar, target: "pendaftar" },
           { label: "Total Pendaftar", value: rupiah(f.totalPendaftar), target: "pendaftar" },
@@ -950,6 +959,117 @@
           } catch (err) { toast(err.message); }
         });
       });
+    }).catch((err) => { $("admBody").innerHTML = `<div class="adm-empty">${esc(err.message)}</div>`; });
+  }
+
+  function renderIuranSection() {
+    $("admBody").innerHTML = `<div class="adm-loading">Memuat iuran…</div>`;
+    Promise.all([api("/dues"), api("/members")]).then(([dues, members]) => {
+      const belum = dues.filter((d) => d.status !== "sudah");
+      const sudah = dues.filter((d) => d.status === "sudah");
+      const totalBelum = belum.reduce((n, d) => n + (Number(d.nominal) || 0), 0);
+      const totalSudah = sudah.reduce((n, d) => n + (Number(d.nominal) || 0), 0);
+      const bulanIni = new Date().toISOString().slice(0, 7);
+      const dueFields = [
+        { key: "memberId", label: "Anggota", type: "select", options: members.map((m) => ({ value: m.id, label: `${m.nama} · ${m.sabuk || "-"}` })) },
+        { key: "bulan", label: "Bulan Tagihan", type: "text", placeholder: "YYYY-MM" },
+        { key: "nominal", label: "Nominal (Rp)", type: "number", min: 0 },
+        { key: "catatan", label: "Catatan", type: "text" },
+      ];
+      $("admBody").innerHTML = `
+        <div class="adm-toolbar"><div><h2>Iuran Anggota <span class="adm-count">${dues.length}</span></h2><p>Belum bayar: <b>${belum.length}</b> (${rupiah(totalBelum)}) · Sudah bayar: <b>${sudah.length}</b> (${rupiah(totalSudah)})</p></div></div>
+        <form class="adm-form" id="admDueForm" style="margin-bottom:20px">
+          ${dueFields.map((f) => renderField(f, { bulan: bulanIni, nominal: 350000 })).join("")}
+          <div class="adm-form-actions" style="grid-column:1/-1">
+            <button type="submit" class="btn btn-primary btn-sm">Tambah Tagihan</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="admDueGenerate">Buat Tagihan ${bulanIni} untuk Semua Anggota</button>
+          </div>
+        </form>
+        <div class="adm-list">
+          ${dues.length ? dues.map((d) => `
+            <div class="adm-row">
+              <div class="adm-row-main"><strong>${esc(d.memberNama || "Anggota")} <span class="adm-badge">${esc(d.bulan)}</span></strong><small>${rupiah(d.nominal)} · ${d.status === "sudah" ? "Sudah bayar " + esc(d.tanggalBayar) : "Belum bayar"}${d.catatan ? " · " + esc(d.catatan) : ""}</small></div>
+              <div class="adm-row-actions">
+                ${d.status === "sudah"
+                  ? `<button type="button" class="adm-mini" data-due-status="${esc(d.id)}" data-status="belum">Batalkan</button>`
+                  : `<button type="button" class="adm-mini" data-due-status="${esc(d.id)}" data-status="sudah">Validasi Bayar</button>`}
+                <button type="button" class="adm-mini danger" data-due-del="${esc(d.id)}">Hapus</button>
+              </div>
+            </div>`).join("") : `<div class="adm-empty">Belum ada tagihan iuran.</div>`}
+        </div>`;
+      const form = $("admDueForm");
+      if (members[0]) form.elements.memberId.value = members[0].id;
+      form.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const body = {
+          memberId: form.elements.memberId.value,
+          bulan: form.elements.bulan.value.trim(),
+          nominal: Number(form.elements.nominal.value) || 0,
+          catatan: form.elements.catatan.value.trim(),
+        };
+        try { await api("/dues", { method: "POST", body }); toast("Tagihan dibuat."); renderIuranSection(); }
+        catch (err) { toast(err.message); }
+      });
+      $("admDueGenerate").addEventListener("click", async () => {
+        try {
+          const res = await api("/dues/generate", { method: "POST", body: { bulan: form.elements.bulan.value.trim() || bulanIni } });
+          toast(`${res.created} tagihan dibuat.`);
+          renderIuranSection();
+        } catch (err) { toast(err.message); }
+      });
+      $("admBody").querySelectorAll("[data-due-status]").forEach((btn) => btn.addEventListener("click", async () => {
+        try { await api(`/dues/${btn.dataset.dueStatus}`, { method: "PATCH", body: { status: btn.dataset.status } }); toast("Status iuran diperbarui."); renderIuranSection(); }
+        catch (err) { toast(err.message); }
+      }));
+      $("admBody").querySelectorAll("[data-due-del]").forEach((btn) => btn.addEventListener("click", async () => {
+        if (!window.confirm("Hapus tagihan iuran ini?")) return;
+        try { await api(`/dues/${btn.dataset.dueDel}`, { method: "DELETE" }); toast("Tagihan dihapus."); renderIuranSection(); }
+        catch (err) { toast(err.message); }
+      }));
+    }).catch((err) => { $("admBody").innerHTML = `<div class="adm-empty">${esc(err.message)}</div>`; });
+  }
+
+  function renderSabukSection() {
+    $("admBody").innerHTML = `<div class="adm-loading">Memuat riwayat sabuk…</div>`;
+    Promise.all([api("/belt-history"), api("/members")]).then(([history, members]) => {
+      const today = new Date().toISOString().slice(0, 10);
+      const fields = [
+        { key: "memberId", label: "Anggota", type: "select", options: members.map((m) => ({ value: m.id, label: `${m.nama} · sabuk ${m.sabuk || "-"}` })) },
+        { key: "sabuk", label: "Sabuk Baru", type: "text", placeholder: "Contoh: Kuning" },
+        { key: "tanggal", label: "Tanggal Ujian", type: "text", placeholder: today },
+        { key: "catatan", label: "Catatan", type: "text" },
+      ];
+      $("admBody").innerHTML = `
+        <div class="adm-toolbar"><div><h2>Riwayat Sabuk <span class="adm-count">${history.length}</span></h2><p>Validasi kenaikan sabuk anggota. Setiap perubahan sabuk tercatat di sini dan di beranda anggota.</p></div></div>
+        <form class="adm-form" id="admSabukForm" style="margin-bottom:20px">
+          ${fields.map((f) => renderField(f, { tanggal: today })).join("")}
+          <div class="adm-form-actions" style="grid-column:1/-1"><button type="submit" class="btn btn-primary btn-sm">Validasi Kenaikan Sabuk</button></div>
+        </form>
+        <div class="adm-list">
+          ${history.length ? history.map((b) => `
+            <div class="adm-row">
+              <div class="adm-row-main"><strong>${esc(b.memberNama || "Anggota")}: ${esc(b.sabukLama || "-")} → ${esc(b.sabukBaru)}</strong><small>${esc(b.tanggal || "")}${b.catatan ? " · " + esc(b.catatan) : ""}</small></div>
+              <div class="adm-row-actions"><button type="button" class="adm-mini danger" data-belt-del="${esc(b.id)}">Hapus</button></div>
+            </div>`).join("") : `<div class="adm-empty">Belum ada riwayat kenaikan sabuk.</div>`}
+        </div>`;
+      const form = $("admSabukForm");
+      if (members[0]) form.elements.memberId.value = members[0].id;
+      form.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const id = form.elements.memberId.value;
+        const sabuk = form.elements.sabuk.value.trim();
+        if (!sabuk) { toast("Sabuk baru wajib diisi."); return; }
+        try {
+          await api(`/members/${id}`, { method: "PATCH", body: { sabuk, tanggal: form.elements.tanggal.value.trim(), catatan: form.elements.catatan.value.trim() } });
+          toast("Kenaikan sabuk divalidasi.");
+          renderSabukSection();
+        } catch (err) { toast(err.message); }
+      });
+      $("admBody").querySelectorAll("[data-belt-del]").forEach((btn) => btn.addEventListener("click", async () => {
+        if (!window.confirm("Hapus catatan riwayat ini?")) return;
+        try { await api(`/belt-history/${btn.dataset.beltDel}`, { method: "DELETE" }); toast("Riwayat dihapus."); renderSabukSection(); }
+        catch (err) { toast(err.message); }
+      }));
     }).catch((err) => { $("admBody").innerHTML = `<div class="adm-empty">${esc(err.message)}</div>`; });
   }
 
@@ -1308,8 +1428,8 @@
       const next = collectFields(cfg.fields, $("admForm"), item);
       if (cfg.idFromTitle) {
         const others = items.filter((_, i) => i !== index);
-        if (isNew) next.id = uniqueId(slugify(next.nama), others.map((o) => o.id));
-        else if (!next.id) next.id = uniqueId(slugify(next.nama), others.map((o) => o.id));
+        if (isNew) next.id = uniqueId(slugify(next[cfg.titleKey] || ""), others.map((o) => o.id));
+        else if (!next.id) next.id = uniqueId(slugify(next[cfg.titleKey] || ""), others.map((o) => o.id));
       }
       if (cfg.titleKey && !String(cfg.title(next) || "").trim()) next[cfg.titleKey] = "Tanpa Nama";
 

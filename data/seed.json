@@ -110,7 +110,8 @@
         "Poomsae",
         "Sparing",
         "Anak & Dewasa"
-      ]
+      ],
+      "biayaPendaftaran": "Rp 150.000"
     },
     {
       "id": "muaythai",
@@ -191,7 +192,8 @@
         "Clinch",
         "Conditioning",
         "Fight Team"
-      ]
+      ],
+      "biayaPendaftaran": "Rp 150.000"
     },
     {
       "id": "karate",
@@ -272,7 +274,8 @@
         "Kumite",
         "Self-Defense",
         "Keluarga"
-      ]
+      ],
+      "biayaPendaftaran": "Rp 150.000"
     },
     {
       "id": "judo",
@@ -353,7 +356,8 @@
         "Kuncian",
         "Etika",
         "Keseimbangan"
-      ]
+      ],
+      "biayaPendaftaran": "Rp 150.000"
     },
     {
       "id": "tinju",
@@ -434,7 +438,8 @@
         "Sparring",
         "Stamina",
         "Conditioning"
-      ]
+      ],
+      "biayaPendaftaran": "Rp 150.000"
     },
     {
       "id": "wushu",
@@ -515,7 +520,8 @@
         "Sanda",
         "Akrobasi",
         "Senjata"
-      ]
+      ],
+      "biayaPendaftaran": "Rp 150.000"
     }
   ],
   "program": [

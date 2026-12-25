@@ -535,16 +535,14 @@ function renderGaleri(){
   const grid = $("galeriGrid");
   if (!grid) return;
   const list = galeriList.filter(g => activeGaleri === "Semua" || g.jenis === activeGaleri);
-  const section = $("galeri");
-  if (section) section.classList.toggle("galeri-empty", list.length === 0);
-  grid.innerHTML = list.map(g => `
+  grid.innerHTML = list.length ? list.map(g => `
     <article class="galeri-card reveal" ${g.foto && !g.video ? `data-foto="${esc(g.foto)}"` : ""} data-judul="${esc(g.judul)}">
       <div class="galeri-media">
         ${g.video ? `<iframe src="${esc(videoEmbed(g.video))}" title="${esc(g.judul)}" loading="lazy" allowfullscreen></iframe>` : g.foto ? `<img src="${esc(g.foto)}" alt="${esc(g.judul)}" loading="lazy">` : `<div class="galeri-placeholder">${icon("i-award")}<span>Foto segera hadir</span></div>`}
         <span class="galeri-badge">${icon("i-award")} ${esc(g.jenis || "Prestasi")}</span>
       </div>
       <div class="galeri-caption"><h3>${esc(g.judul)}</h3><p>${esc(g.keterangan)}</p></div>
-    </article>`).join("");
+    </article>`).join("") : `<div class="galeri-empty">Belum ada media galeri untuk kategori ini.</div>`;
   grid.querySelectorAll("[data-foto]").forEach(card => card.addEventListener("click", () => {
     $("lightboxImg").src = card.dataset.foto;
     $("lightboxImg").alt = card.dataset.judul;
@@ -724,7 +722,6 @@ function renderDojang(){
   if (!grid) return;
   grid.innerHTML = dojangList.map(d => {
     const alamat = String(d.alamat || "");
-    const src = `https://www.google.com/maps?q=${encodeURIComponent(alamat)}&output=embed`;
     const fb = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(alamat)}`;
     return `
     <article class="cabang-card reveal" data-id="${esc(d.id)}">
@@ -733,8 +730,7 @@ function renderDojang(){
         <div class="card-title"><h3>${esc(d.nama)}</h3></div>
         <div class="card-meta">${esc(d.alamat)}</div>
         <div class="card-desc">${esc(d.keterangan)}</div>
-        <div class="materi-embed"><iframe src="${src}" title="${esc(d.nama)}" loading="lazy"></iframe></div>
-        <a class="btn btn-ghost btn-sm" href="${fb}" target="_blank" rel="noopener">Buka di Google Maps</a>
+        <a class="btn btn-ghost btn-sm" style="margin-top:12px" href="${fb}" target="_blank" rel="noopener">Buka di Google Maps</a>
       </div>
     </article>`;
   }).join("");
@@ -748,12 +744,13 @@ function renderKontak(){
     kontakStatsRendered = true;
     fetch("/api/analytics/summary").then(r => r.ok ? r.json() : null).then(d => {
       if (!d) return;
-      stats.innerHTML = [
-        `<div class="stat"><strong>${d.total}</strong><small>Total Kunjungan</small></div>`,
-        `<div class="stat"><strong>${d.pageview}</strong><small>Pageview</small></div>`,
-        `<div class="stat"><strong>${d.pendaftaran}</strong><small>Pendaftaran</small></div>`,
-        `<div class="stat"><strong>${d.konsultasi}</strong><small>Konsultasi</small></div>`
-      ].join("");
+      const items = [
+        [d.total, "Total Pengunjung"],
+        [d.today, "Hari Ini"],
+        [d.month, "Bulan Ini"],
+        [d.year, "Tahun Ini"],
+      ];
+      stats.innerHTML = items.map(([n, l]) => `<div class="stat"><strong>${Number(n) || 0}</strong><small>${l}</small></div>`).join("");
     }).catch(() => {});
   }
   const P = siteProfile || {};
@@ -840,19 +837,9 @@ function setPilihan(id, autoScroll=true){
 
 /* ---------- Modal detail ---------- */
 const modal = $("modal"), modalContent = $("modalContent");
-function cabangBiayaBulanan(c){
-  let sum = 0;
-  (jadwalBayarList || []).forEach(j => { if (j.cabang === c.id || j.cabang === c.nama) sum += Number(j.nominal) || 0; });
-  if (!sum) {
-    const digits = String(c.biaya || "").replace(/[^\d]/g, "");
-    sum = parseInt(digits, 10) || 0;
-  }
-  return sum;
-}
 function openModal(id){
   const c = cabangList.find(x=>x.id===id);
   if(!c) return;
-  const sumBulanan = cabangBiayaBulanan(c);
   modalContent.innerHTML = `
     <div class="modal-hero">
       ${c.foto ? `<img class="modal-photo" src="${esc(c.foto)}" alt="${esc(c.nama)}">` : ""}
@@ -871,13 +858,13 @@ function openModal(id){
         <h3 class="modal-section-title">Profil Cabang</h3>
         <div class="modal-address">${icon("i-pin")}<div><strong>${c.lokasi.length} Lokasi Tersedia</strong><span>Pilih salah satu alamat pada form pendaftaran setelah cabang ini dipilih.</span></div></div>
         <div class="modal-lokasi-list">
-          ${c.lokasi.map(l=>`<div class="modal-address">${icon("i-pin")}<div><strong>${l.nama}</strong><span>${l.alamat}<br>${l.keterangan}</span></div></div>`).join("")}
+          ${c.lokasi.map(l=>`<div class="modal-address">${icon("i-pin")}<div><strong>${l.nama}</strong><span>${l.alamat}<br>${l.keterangan}</span><button type="button" class="modal-map-btn" data-map-alamat="${esc(l.alamat)}" data-map-title="${esc(l.nama)}">${icon("i-pin")} Lihat Peta</button><div class="modal-map-slot"></div></div></div>`).join("")}
         </div>
         <div class="modal-grid" style="margin-top:16px">
           <div class="modal-info-box"><h4>Pelatih Utama</h4><p><strong style="color:#fff">${c.pelatih}</strong><br>${c.sabuk}</p></div>
           <div class="modal-info-box"><h4>Jadwal Latihan</h4><p>${c.jadwal}</p></div>
-          <div class="modal-info-box"><h4>Biaya Pendaftaran</h4><p><strong style="color:#fff">${c.biaya}</strong><br>Kelas percobaan pertama gratis</p></div>
-          <div class="modal-info-box"><h4>Biaya Bulanan</h4><p><strong style="color:#fff">${sumBulanan ? "Rp " + sumBulanan.toLocaleString("id-ID") : "-"}</strong><br>Iuran SPP per bulan</p></div>
+          <div class="modal-info-box"><h4>Biaya Pendaftaran</h4><p><strong style="color:#fff">${esc(c.biayaPendaftaran || "Hubungi admin")}</strong><br>Dibayar sekali saat mendaftar</p></div>
+          <div class="modal-info-box"><h4>Iuran Bulanan</h4><p><strong style="color:#fff">${esc(c.biaya || "-")}</strong><br>SPP per bulan</p></div>
           <div class="modal-info-box"><h4>Rentang Usia</h4><p>${c.umur}</p></div>
         </div>
         <p style="margin-top:16px">${c.profil.map(p=>"• "+p).join("<br>")}</p>
@@ -909,6 +896,12 @@ function openModal(id){
     </div>`;
   modal.hidden = false;
   document.body.classList.add("modal-open");
+  modal.querySelectorAll("[data-map-alamat]").forEach(btn => btn.addEventListener("click", () => {
+    const slot = btn.parentElement.querySelector(".modal-map-slot");
+    if (!slot || slot.innerHTML) return;
+    const src = `https://www.google.com/maps?q=${encodeURIComponent(btn.dataset.mapAlamat)}&output=embed`;
+    slot.innerHTML = `<div class="materi-embed"><iframe src="${src}" title="Peta ${esc(btn.dataset.mapTitle)}" loading="lazy" allowfullscreen></iframe></div>`;
+  }));
   modal.querySelector(".modal-close").focus();
   modal.querySelector("[data-daftar]").addEventListener("click", () => {
     closeModal(); setPilihan(c.id,false);
@@ -1127,7 +1120,9 @@ function renderMemberDashboard(data) {
   currentMateri = data.materi || [];
   $("memberSapa").textContent = `Selamat datang, ${currentMember.nama}`;
   const c = cabangList.find(x => x.id === currentMember.cabangId);
-  $("memberMeta").textContent = `Anggota ${c ? c.nama : currentMember.cabangId} · ${currentMember.username}`;
+  $("memberMeta").textContent = `Anggota ${c ? c.nama : currentMember.cabangId} · Sabuk ${currentMember.sabuk || "-"} · ${currentMember.username}`;
+  const av = $("memberAvatar");
+  if (av) av.textContent = String(currentMember.nama || "A").trim().charAt(0).toUpperCase() || "A";
   $("profNama").value = currentMember.nama || "";
   $("profEmail").value = currentMember.email || "";
   $("profTelepon").value = currentMember.telepon || "";
@@ -1144,24 +1139,53 @@ function renderMemberHome(data){
   const box = $("memberHome");
   if (!box) return;
   const m = currentMember || {};
-  const nama = m.nama || "Anggota";
-  const cabang = cabangList.find(x => x.id === m.cabangId);
   const jadwal = (data && data.jadwal) || [];
   const materi = (data && data.materi) || [];
   const bayar = (data && data.jadwalBayar) || [];
   const pengumuman = (data && data.pengumuman) || [];
+  const iuran = (data && data.iuran) || [];
+  const riwayatSabuk = (data && data.sabukRiwayat) || [];
   const nextBayar = bayar.length ? bayar[0] : null;
+  const iuranBelum = iuran.filter(i => i.status !== "sudah");
+  const stat = (ic, n, label) => `<div class="member-stat"><span class="member-stat-icon">${icon(ic)}</span><strong>${n}</strong><small>${label}</small></div>`;
+  const empty = (t) => `<p class="anggota-kosong">${t}</p>`;
   box.innerHTML = `
-    <div class="anggota-head">
-      <div><h3>Selamat datang, ${esc(nama)}</h3><p>${cabang ? cabang.nama : (m.cabangId || "")} · Sabuk ${esc(m.sabuk || "-")} · Anggota ${esc(m.username || "")}</p></div>
+    <div class="member-stats">
+      ${stat("i-calendar", jadwal.length, "Jadwal Latihan")}
+      ${stat("i-star", materi.length, "Materi Latihan")}
+      ${stat("i-clock", iuranBelum.length, "Iuran Belum Bayar")}
+      ${stat("i-award", esc(m.sabuk || "-"), "Sabuk Saat Ini")}
     </div>
-    <div class="anggota-grid">
-      <div class="anggota-col"><h4>Jumlah Jadwal</h4><div class="anggota-list"><div class="anggota-item"><strong>${jadwal.length}</strong><small>Jumlah jadwal latihan</small></div></div>
-      <div class="anggota-col"><h4>Jumlah Materi</h4><div class="anggota-list"><div class="anggota-item"><strong>${materi.length}</strong><small>Jumlah materi latihan</small></div></div>
-      <div class="anggota-col"><h4>Pembayaran Berikutnya</h4><div class="anggota-list">${nextBayar ? `<div class="anggota-item"><strong>${esc(nextBayar.nama)}</strong><small>${esc(nextBayar.tanggal || "")} · ${esc(nextBayar.keterangan || "")}</small></div>` : `<div class="anggota-item"><strong>Tidak ada</strong><small>Belum ada pembayaran</small></div>`}</div></div>
+
+    <div class="member-block">
+      <h4 class="anggota-section-title">Iuran Bulanan</h4>
+      <div class="member-items">
+        ${iuran.length ? iuran.map(i => `
+          <div class="member-item">
+            <div class="member-item-main"><strong>${esc(i.bulan)}</strong><small>Rp ${Number(i.nominal || 0).toLocaleString("id-ID")}${i.catatan ? " · " + esc(i.catatan) : ""}</small></div>
+            <span class="member-status ${i.status === "sudah" ? "ok" : "pending"}">${i.status === "sudah" ? "Lunas " + esc(i.tanggalBayar || "") : "Belum bayar"}</span>
+          </div>`).join("") : empty("Belum ada tagihan iuran.")}
+      </div>
     </div>
-    <h4 class="anggota-section-title">Pengumuman</h4>
-    <div class="anggota-list">${pengumuman.length ? pengumuman.map(p => `<div class="anggota-item"><strong>${esc(p.judul)}</strong><small>${esc(p.isi)}</small></div>`).join("") : `<p class="anggota-kosong">Belum ada pengumuman.</p>`}</div>
+
+    <div class="member-block">
+      <h4 class="anggota-section-title">Riwayat Sabuk</h4>
+      ${riwayatSabuk.length
+        ? `<ol class="member-timeline">${riwayatSabuk.map(b => `<li><strong>${esc(b.sabukLama || "-")} → ${esc(b.sabukBaru)}</strong><small>${esc(b.tanggal || "")}${b.catatan ? " · " + esc(b.catatan) : ""}</small></li>`).join("")}</ol>`
+        : empty(`Belum ada riwayat kenaikan sabuk. Sabuk saat ini: ${esc(m.sabuk || "-")}.`)}
+    </div>
+
+    <div class="member-block">
+      <h4 class="anggota-section-title">Pengumuman</h4>
+      <div class="member-items">
+        ${pengumuman.length ? pengumuman.map(p => `<div class="member-item"><div class="member-item-main"><strong>${esc(p.judul)}</strong><small>${esc(p.isi)}</small></div></div>`).join("") : empty("Belum ada pengumuman.")}
+      </div>
+    </div>
+
+    ${nextBayar ? `<div class="member-block">
+      <h4 class="anggota-section-title">Pembayaran Berikutnya</h4>
+      <div class="member-item"><div class="member-item-main"><strong>${esc(nextBayar.nama)}</strong><small>${esc(nextBayar.tanggal || "")} · ${esc(nextBayar.keterangan || "")}</small></div></div>
+    </div>` : ""}
   `;
   box.hidden = false;
 }
@@ -1275,7 +1299,9 @@ if (profileForm) profileForm.addEventListener("submit", async (e) => {
     if (!res.ok) { $("profResult").textContent = data.error || "Gagal menyimpan."; $("profResult").hidden = false; return; }
     currentMember = data;
     $("memberSapa").textContent = `Selamat datang, ${data.nama}`;
-    $("memberMeta").textContent = `Anggota ${cabangList.find(x => x.id === data.cabangId)?.nama || data.cabangId} · ${data.username}`;
+    $("memberMeta").textContent = `Anggota ${cabangList.find(x => x.id === data.cabangId)?.nama || data.cabangId} · Sabuk ${data.sabuk || "-"} · ${data.username}`;
+    const avEl = $("memberAvatar");
+    if (avEl) avEl.textContent = String(data.nama || "A").trim().charAt(0).toUpperCase() || "A";
     $("profResult").textContent = "Profil tersimpan.";
     $("profResult").hidden = false;
     setTimeout(() => { $("profResult").hidden = true; }, 2500);
@@ -1294,6 +1320,31 @@ menuToggle.addEventListener("click", () => navMenu.classList.toggle("open"));
 navMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navMenu.classList.remove("open")));
 toTop.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
 
+/* Dropdown menu navbar */
+const navGroups = [...document.querySelectorAll(".nav-group")];
+function closeNavGroups(except){
+  navGroups.forEach(g => {
+    if(g === except) return;
+    g.classList.remove("open");
+    const b = g.querySelector(".nav-drop-toggle");
+    if(b) b.setAttribute("aria-expanded","false");
+  });
+}
+navGroups.forEach(group => {
+  const btn = group.querySelector(".nav-drop-toggle");
+  if(!btn) return;
+  btn.addEventListener("click", e => {
+    e.preventDefault();
+    const open = !group.classList.contains("open");
+    closeNavGroups(group);
+    group.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  });
+  group.querySelectorAll(".nav-drop-link").forEach(a => a.addEventListener("click", () => closeNavGroups()));
+});
+document.addEventListener("click", e => { if(!e.target.closest(".nav-group")) closeNavGroups(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeNavGroups(); });
+
 const sections = [...document.querySelectorAll("main section[data-page]")];
 const pageNames = new Set(sections.map(s => s.dataset.page));
 const pageLinks = [...document.querySelectorAll("[data-page-link]")];
@@ -1304,14 +1355,11 @@ function currentPageName(){
 }
 function showPage(name, scrollTop = true){
   if(!pageNames.has(name)) name = "beranda";
-  // Mode satu halaman: semua bagian tampil berurutan, menu hanya menggeser ke bagian terkait.
-  sections.forEach(sec => { sec.hidden = false; });
+  // Mode halaman: hanya bagian yang dipilih yang tampil.
+  sections.forEach(sec => { sec.hidden = sec.dataset.page !== name; });
   pageLinks.forEach(link => link.classList.toggle("active", link.dataset.pageLink === name));
-  if(scrollTop){
-    const target = name === "beranda" ? null : sections.find(sec => sec.dataset.page === name);
-    if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
-    else window.scrollTo(0,0);
-  }
+  document.querySelectorAll(".nav-group").forEach(g => g.classList.toggle("current", !!g.querySelector(".nav-drop-link.active")));
+  if(scrollTop) window.scrollTo(0,0);
 }
 function routePage(){
   if(location.hash && !location.hash.startsWith("#/")) return; // biarkan anchor lain (#admin, dsb.)

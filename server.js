@@ -136,6 +136,35 @@ function publicMember(member) {
   };
 }
 
+function publicDue(d) {
+  const m = (db.members || []).find((x) => x.id === d.memberId);
+  return {
+    id: d.id, memberId: d.memberId, memberNama: m ? m.nama : "",
+    bulan: d.bulan, nominal: Number(d.nominal) || 0, status: d.status || "belum",
+    tanggalBayar: d.tanggalBayar || "", catatan: d.catatan || "", createdAt: d.createdAt,
+  };
+}
+
+function analyticsSummary() {
+  const rows = db.analytics || [];
+  const views = rows.filter((r) => r.event === "pageview");
+  const now = new Date();
+  const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+  const countIn = (pred) => views.filter((r) => {
+    const t = new Date(r.waktu);
+    return !Number.isNaN(t.getTime()) && pred(t);
+  }).length;
+  return {
+    total: views.length,
+    today: countIn((t) => t.getFullYear() === y && t.getMonth() === m && t.getDate() === d),
+    month: countIn((t) => t.getFullYear() === y && t.getMonth() === m),
+    year: countIn((t) => t.getFullYear() === y),
+    pageview: views.length,
+    pendaftaran: rows.filter((r) => r.event === "pendaftaran").length,
+    konsultasi: rows.filter((r) => r.event === "konsultasi").length,
+  };
+}
+
 function migrateDb(database) {
   let changed = false;
   if (!Array.isArray(database.registrations)) {
@@ -178,6 +207,14 @@ function migrateDb(database) {
   }
   if (!Array.isArray(database.analytics)) {
     database.analytics = [];
+    changed = true;
+  }
+  if (!Array.isArray(database.dues)) {
+    database.dues = [];
+    changed = true;
+  }
+  if (!Array.isArray(database.beltHistory)) {
+    database.beltHistory = [];
     changed = true;
   }
   const before = database.sessions.length + database.memberSessions.length + database.memberResets.length;
@@ -459,7 +496,8 @@ const regAttempts = new Map();
 
 function nominalCabang(cabangId) {
   const c = (db.content.cabang || []).find((x) => x.id === cabangId);
-  const angka = String(c && c.biaya ? c.biaya : "").replace(/[^\d]/g, "");
+  const sumber = c ? String(c.biayaPendaftaran || c.biaya || "") : "";
+  const angka = sumber.replace(/[^\d]/g, "");
   return Number(angka) || 0;
 }
 const konsultasiAttempts = new Map();
@@ -586,7 +624,20 @@ async function handleApi(req, res, url) {
     const member = db.members.find((m) => m.id === memberMatch[1]);
     if (!member) return sendJson(res, 404, { error: "Anggota tidak ditemukan." });
     if (body.sabuk !== undefined) {
-      member.sabuk = String(body.sabuk || "").trim().slice(0, 40);
+      const baru = String(body.sabuk || "").trim().slice(0, 40);
+      if (baru && baru !== (member.sabuk || "")) {
+        const tanggal = String(body.tanggal || new Date().toISOString().slice(0, 10)).slice(0, 10);
+        db.beltHistory.unshift({
+          id: crypto.randomBytes(6).toString("hex"),
+          memberId: member.id,
+          sabukLama: member.sabuk || "",
+          sabukBaru: baru,
+          tanggal,
+          catatan: String(body.catatan || "").trim().slice(0, 300),
+          createdAt: new Date().toISOString(),
+        });
+        member.sabuk = baru;
+      }
     }
     if (body.cabangId !== undefined) {
       member.cabangId = String(body.cabangId || "").trim().slice(0, 80);
@@ -601,6 +652,118 @@ async function handleApi(req, res, url) {
     if (!auth) return;
     db.members = db.members.filter((m) => m.id !== memberMatch[1]);
     db.memberSessions = db.memberSessions.filter((s) => s.memberId !== memberMatch[1]);
+    db.dues = (db.dues || []).filter((d) => d.memberId !== memberMatch[1]);
+    db.beltHistory = (db.beltHistory || []).filter((b) => b.memberId !== memberMatch[1]);
+    writeDb();
+    return sendJson(res, 200, { ok: true });
+  }
+
+  /* ---------- Iuran bulanan anggota ---------- */
+  if (route === "GET /api/dues") {
+    const auth = requireRole(req, res, ["superadmin", "staff"]);
+    if (!auth) return;
+    return sendJson(res, 200, (db.dues || []).map(publicDue));
+  }
+
+  if (route === "POST /api/dues") {
+    if (!sameOrigin(req)) return sendJson(res, 403, { error: "Origin tidak diizinkan." });
+    const auth = requireRole(req, res, ["superadmin", "staff"]);
+    if (!auth) return;
+    const body = await readJson(req);
+    if (!body) return sendJson(res, 400, { error: "Data tidak valid." });
+    const member = db.members.find((m) => m.id === String(body.memberId || ""));
+    if (!member) return sendJson(res, 400, { error: "Anggota tidak ditemukan." });
+    const bulan = String(body.bulan || "").trim().slice(0, 20);
+    if (!bulan) return sendJson(res, 400, { error: "Bulan tagihan wajib diisi." });
+    if ((db.dues || []).some((d) => d.memberId === member.id && d.bulan === bulan)) {
+      return sendJson(res, 400, { error: "Tagihan bulan itu sudah ada untuk anggota ini." });
+    }
+    const nominal = Math.max(0, Math.round(Number(body.nominal) || 0));
+    const due = {
+      id: crypto.randomBytes(6).toString("hex"), memberId: member.id, bulan, nominal,
+      status: "belum", tanggalBayar: "", catatan: String(body.catatan || "").trim().slice(0, 300),
+      createdAt: new Date().toISOString(),
+    };
+    db.dues.unshift(due);
+    writeDb();
+    return sendJson(res, 201, publicDue(due));
+  }
+
+  if (route === "POST /api/dues/generate") {
+    if (!sameOrigin(req)) return sendJson(res, 403, { error: "Origin tidak diizinkan." });
+    const auth = requireRole(req, res, ["superadmin", "staff"]);
+    if (!auth) return;
+    const body = await readJson(req);
+    if (!body) return sendJson(res, 400, { error: "Data tidak valid." });
+    const bulan = String(body.bulan || "").trim().slice(0, 20);
+    if (!bulan) return sendJson(res, 400, { error: "Bulan tagihan wajib diisi." });
+    let created = 0;
+    for (const member of db.members) {
+      if ((db.dues || []).some((d) => d.memberId === member.id && d.bulan === bulan)) continue;
+      const cabang = (db.content.cabang || []).find((c) => c.id === member.cabangId);
+      const namaCabang = cabang ? cabang.nama : "";
+      const nominal = (db.content.jadwalBayar || [])
+        .filter((j) => j.cabang === "Semua" || j.cabang === namaCabang)
+        .reduce((n, j) => n + (Number(j.nominal) || 0), 0);
+      db.dues.unshift({
+        id: crypto.randomBytes(6).toString("hex"), memberId: member.id, bulan, nominal,
+        status: "belum", tanggalBayar: "", catatan: "Tagihan otomatis", createdAt: new Date().toISOString(),
+      });
+      created += 1;
+    }
+    writeDb();
+    return sendJson(res, 200, { ok: true, created });
+  }
+
+  const dueMatch = url.pathname.match(/^\/api\/dues\/([a-f0-9]{12})$/);
+  if (dueMatch && req.method === "PATCH") {
+    if (!sameOrigin(req)) return sendJson(res, 403, { error: "Origin tidak diizinkan." });
+    const auth = requireRole(req, res, ["superadmin", "staff"]);
+    if (!auth) return;
+    const body = await readJson(req);
+    if (!body) return sendJson(res, 400, { error: "Data tidak valid." });
+    const due = (db.dues || []).find((d) => d.id === dueMatch[1]);
+    if (!due) return sendJson(res, 404, { error: "Tagihan tidak ditemukan." });
+    if (body.status !== undefined) {
+      if (!["belum", "sudah"].includes(body.status)) return sendJson(res, 400, { error: "Status tidak valid." });
+      due.status = body.status;
+      if (body.status === "sudah") {
+        due.tanggalBayar = String(body.tanggalBayar || due.tanggalBayar || new Date().toISOString().slice(0, 10)).slice(0, 20);
+      } else {
+        due.tanggalBayar = "";
+      }
+    }
+    if (body.nominal !== undefined) due.nominal = Math.max(0, Math.round(Number(body.nominal) || 0));
+    if (body.catatan !== undefined) due.catatan = String(body.catatan || "").trim().slice(0, 300);
+    writeDb();
+    return sendJson(res, 200, publicDue(due));
+  }
+
+  if (dueMatch && req.method === "DELETE") {
+    if (!sameOrigin(req)) return sendJson(res, 403, { error: "Origin tidak diizinkan." });
+    const auth = requireRole(req, res, ["superadmin", "staff"]);
+    if (!auth) return;
+    db.dues = (db.dues || []).filter((d) => d.id !== dueMatch[1]);
+    writeDb();
+    return sendJson(res, 200, { ok: true });
+  }
+
+  /* ---------- Riwayat sabuk ---------- */
+  if (route === "GET /api/belt-history") {
+    const auth = requireRole(req, res, ["superadmin", "staff"]);
+    if (!auth) return;
+    return sendJson(res, 200, (db.beltHistory || []).map((b) => {
+      const m = db.members.find((x) => x.id === b.memberId);
+      return { ...b, memberNama: m ? m.nama : "" };
+    }));
+  }
+
+  const beltMatch = url.pathname.match(/^\/api\/belt-history\/([a-f0-9]{12})$/);
+  if (beltMatch && req.method === "DELETE") {
+    if (!sameOrigin(req)) return sendJson(res, 403, { error: "Origin tidak diizinkan." });
+    const auth = requireRole(req, res, ["superadmin", "staff"]);
+    if (!auth) return;
+    db.beltHistory = (db.beltHistory || []).filter((b) => b.id !== beltMatch[1]);
     writeDb();
     return sendJson(res, 200, { ok: true });
   }
@@ -655,6 +818,8 @@ async function handleApi(req, res, url) {
       jadwal: (db.content.jadwal || []).filter((j) => j.cabangId === auth.member.cabangId),
       jadwalBayar: (db.content.jadwalBayar || []).filter((j) => cocok(j.cabang)),
       pengumuman: db.content.pengumuman || [],
+      iuran: (db.dues || []).filter((d) => d.memberId === auth.member.id).map(publicDue),
+      sabukRiwayat: (db.beltHistory || []).filter((b) => b.memberId === auth.member.id),
     });
   }
 
@@ -956,25 +1121,13 @@ async function handleApi(req, res, url) {
   }
 
   if (route === "GET /api/analytics/summary") {
-    const rows = db.analytics || [];
-    return sendJson(res, 200, {
-      total: rows.length,
-      pageview: rows.filter((r) => r.event === "pageview").length,
-      pendaftaran: rows.filter((r) => r.event === "pendaftaran").length,
-      konsultasi: rows.filter((r) => r.event === "konsultasi").length,
-    });
+    return sendJson(res, 200, analyticsSummary());
   }
 
   if (route === "GET /api/analytics") {
     const auth = requireRole(req, res, ["superadmin", "staff"]);
     if (!auth) return;
-    const rows = db.analytics || [];
-    return sendJson(res, 200, {
-      total: rows.length,
-      pageview: rows.filter((r) => r.event === "pageview").length,
-      pendaftaran: rows.filter((r) => r.event === "pendaftaran").length,
-      konsultasi: rows.filter((r) => r.event === "konsultasi").length,
-    });
+    return sendJson(res, 200, analyticsSummary());
   }
 
   if (route === "POST /api/account") {
@@ -1056,7 +1209,7 @@ async function handleApi(req, res, url) {
 
     const body = await readJson(req);
     if (!body) return sendJson(res, 400, { error: "Data tidak valid." });
-    const username = String(body.username || "").trim();
+    const username = String(body.username || target.username || "").trim();
     const role = ROLES.includes(body.role) ? body.role : target.role;
     if (username.length < 3) return sendJson(res, 400, { error: "Username minimal 3 karakter." });
     if (db.admins.some((a) => a.id !== id && a.username === username)) {
