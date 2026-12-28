@@ -494,7 +494,7 @@ function applySiteMeta(profile) {
 
   const wa = $("waFloat");
   if (wa) {
-    let phone = String(P.whatsapp || "081234567890").replace(/\D/g, "");
+    let phone = String(P.whatsapp || "0813-8341-4198").replace(/\D/g, "");
     if (phone.startsWith("0")) phone = "62" + phone.slice(1);
     const text = encodeURIComponent(`Halo PERKASA, saya ingin tahu tentang pendaftaran`);
     wa.href = `https://wa.me/${phone}?text=${text}`;
@@ -769,7 +769,7 @@ function renderKontak(){
       const tel = digits.startsWith("0") ? "62" + digits.slice(1) : digits;
       waEl.href = `https://wa.me/${tel}?text=${encodeURIComponent("Halo PERKASA, saya ingin menghubungi tim")}`;
     }
-    waEl.textContent = P.whatsapp || "0812-3456-7890";
+    waEl.textContent = P.whatsapp || "0813-8341-4198";
   }
 }
 

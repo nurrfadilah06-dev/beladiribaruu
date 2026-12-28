@@ -42,7 +42,7 @@
       { n: "18", l: "Lokasi Latihan" },
     ],
     address: "Jl. Melati No. 88, Jakarta Selatan",
-    whatsapp: "0812-3456-7890",
+    whatsapp: "0813-8341-4198",
     email: "info@perkasaclub.id",
   };
 

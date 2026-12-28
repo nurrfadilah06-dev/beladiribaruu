@@ -36,7 +36,7 @@ const REG_WINDOW = Number(process.env.REG_WINDOW_MS || 10 * 60 * 1000);
 const REG_MAX = Number(process.env.REG_MAX || 20);
 const TRUST_PROXY = process.env.TRUST_PROXY === "1";   // pakai X-Forwarded-For di balik proxy
 const NOTIFY_WEBHOOK = process.env.SATRIA_NOTIFY_WEBHOOK || "";
-const WA_ADMIN = process.env.SATRIA_WA_ADMIN || "6281234567890";
+const WA_ADMIN = process.env.SATRIA_WA_ADMIN || "6281383414198";
 const ROLES = ["superadmin", "staff", "pelatih"];
 
 function waLink(phone, text) {
